@@ -1,0 +1,33 @@
+name: Reset queue readiness
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+permissions:
+  pull-requests: write
+jobs:
+  reset:
+    name: queue ready reset
+    if: >-
+      github.event.sender.login != 'mergify[bot]' && contains(github.event.pull_request.labels.*.name, 'queue:ready')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove queue readiness label
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if response=$(gh api --include --method DELETE \
+            "repos/$GH_REPOSITORY/issues/$PR_NUMBER/labels/queue%3Aready"); then
+            exit 0
+          fi
+
+          read -r protocol status _ <<< "$response"
+          if [[ "$protocol" == HTTP/* && "$status" == 404 ]]; then
+            echo 'queue:ready is already absent.'
+            exit 0
+          fi
+
+          echo 'Failed to remove queue:ready.' >&2
+          exit 1
