@@ -44,8 +44,15 @@ to Nix; use runtime references only. One Billet has one primary application.
 
 Use the relevant subflake's `nix develop --command <command> ...` for
 development tools. Run Bloomery inside that environment with `bloomery sync`
-after dependency/layout changes, `bloomery check`, and `nix flake check`. Run
-`nix fmt` from the repository root; it formats the whole checkout. Prefer
+after dependency/layout changes, `bloomery check`, and `nix flake check`. In
+`tests` and `examples/catalog-report`, review yanked pins after sync and keep
+the seven-day update cooldown. Before changing tests on a new system, run
+`bloomery check --init-durations --init-eval-costs` and review the summaries
+with `bloomery check timings` and `bloomery check timings --binaries`. Fix slow
+waits and regressions before accepting baselines. CI uses
+`bloomery check --no-write`.
+
+Run `nix fmt` from the repository root; it formats the whole checkout. Prefer
 Bloomery CLI for spec records. Generate lock/health artifacts with their owning
 tools. Investigate retained failures; do not substitute native Cargo checks. Use
 `jj status` / `jj diff` to inspect changes. Stage task files for Git-backed Nix

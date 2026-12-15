@@ -4,7 +4,11 @@ Billet builds one NixOS guest per application using the pinned MicroVM.nix QEMU
 backend. The profile supports `x86_64-linux` and `aarch64-linux` with matching
 build and guest platforms. Running the default artifact requires KVM on the
 host. Set `microvm.acceleration = "tcg"` in the application module for software
-emulation on the same architecture.
+emulation on the same architecture. On x86_64, TCG uses QEMU instruction
+counting with automatic clock adjustment so host load does not interrupt guest
+clock calibration. Instruction counting runs every vCPU on one host thread, so a
+multi-vCPU TCG guest does not run its vCPUs in parallel, and guest time follows
+executed instructions rather than the host clock.
 
 ## Inspect and build
 
@@ -51,7 +55,7 @@ bundle=$(realpath result)
 state=$(mktemp -d)
 mkdir "$state/catalog" "$state/report"
 (cd "$state/catalog" && exec "$bundle/guests/catalog/runner/bin/microvm-run") </dev/null >"$state/catalog/console.log" 2>&1 &
-curl --fail --retry 30 --retry-all-errors --retry-delay 1 --max-time 2 http://127.0.0.1:18080/items.json
+curl --fail --output /dev/null --retry 420 --retry-max-time 420 --retry-all-errors --retry-delay 1 --max-time 2 http://127.0.0.1:18080/items.json
 (cd "$state/report" && "$bundle/guests/report/runner/bin/microvm-run")
 ```
 

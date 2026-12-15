@@ -220,6 +220,7 @@ the microVM records to `BILLET-IR-MICROVM`.
 | TARGETS 088–091 | Each artifact selector in the table fails evaluation with its message prefix.                                                        |
 | MICROVM 088     | The runner derivation of the other supported Linux system instantiates for that system.                                              |
 | MICROVM 089–090 | TCG guests for aarch64-linux and x86_64-linux, both evaluated on every builder, use their machine settings and power button modules. |
+| MICROVM 091     | The x86_64 TCG guest passes `-icount shift=auto` to QEMU.                                                                            |
 
 ## Qualification
 

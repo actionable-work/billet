@@ -1,0 +1,647 @@
+{
+  "checks": {
+    "nix:x86_64-linux:billet:bandwidth-consumer-reports": {
+      "accepted": {},
+      "allocated_bytes": 2048416,
+      "cpu_ms": 8,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 19704
+    },
+    "nix:x86_64-linux:billet:bandwidth-ir": {
+      "accepted": {},
+      "allocated_bytes": 8503680,
+      "cpu_ms": 18,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 106526
+    },
+    "nix:x86_64-linux:billet:bandwidth-kubernetes": {
+      "accepted": {},
+      "allocated_bytes": 6900000,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 85459
+    },
+    "nix:x86_64-linux:billet:bandwidth-manifests": {
+      "accepted": {
+        "allocated_bytes": 1033687440,
+        "thunks": 9267528
+      },
+      "allocated_bytes": 1033724496,
+      "cpu_ms": 5699,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 9267528
+    },
+    "nix:x86_64-linux:billet:bundle-destination-ports": {
+      "accepted": {},
+      "allocated_bytes": 7423920,
+      "cpu_ms": 15,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 91275
+    },
+    "nix:x86_64-linux:billet:catalog-validation": {
+      "accepted": {},
+      "allocated_bytes": 52175952,
+      "cpu_ms": 465,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 379132
+    },
+    "nix:x86_64-linux:billet:ci-app": {
+      "accepted": {},
+      "allocated_bytes": 66396560,
+      "cpu_ms": 853,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 400871
+    },
+    "nix:x86_64-linux:billet:cli-acceptance": {
+      "accepted": {},
+      "allocated_bytes": 47254528,
+      "cpu_ms": 322,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 318557
+    },
+    "nix:x86_64-linux:billet:closure-acceptance": {
+      "accepted": {},
+      "allocated_bytes": 76613392,
+      "cpu_ms": 609,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 523584
+    },
+    "nix:x86_64-linux:billet:compose-artifact": {
+      "accepted": {
+        "allocated_bytes": 445464240,
+        "thunks": 4358916
+      },
+      "allocated_bytes": 444853568,
+      "cpu_ms": 3051,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4358916
+    },
+    "nix:x86_64-linux:billet:compose-cpu-engine-request": {
+      "accepted": {},
+      "allocated_bytes": 51637456,
+      "cpu_ms": 339,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 366017
+    },
+    "nix:x86_64-linux:billet:compose-duration-diagnostics": {
+      "accepted": {},
+      "allocated_bytes": 74885008,
+      "cpu_ms": 498,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 504411
+    },
+    "nix:x86_64-linux:billet:compose-duration-grace": {
+      "accepted": {},
+      "allocated_bytes": 45631712,
+      "cpu_ms": 164,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 311077
+    },
+    "nix:x86_64-linux:billet:compose-duration-interval": {
+      "accepted": {},
+      "allocated_bytes": 60982576,
+      "cpu_ms": 170,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 524510
+    },
+    "nix:x86_64-linux:billet:compose-duration-timeout": {
+      "accepted": {},
+      "allocated_bytes": 58726144,
+      "cpu_ms": 248,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 498057
+    },
+    "nix:x86_64-linux:billet:compose-preflight": {
+      "accepted": {},
+      "allocated_bytes": 109369520,
+      "cpu_ms": 565,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 662100
+    },
+    "nix:x86_64-linux:billet:cross-system-diagnostics": {
+      "accepted": {},
+      "allocated_bytes": 73977360,
+      "cpu_ms": 544,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 504448
+    },
+    "nix:x86_64-linux:billet:cross-system-evaluation": {
+      "accepted": {
+        "allocated_bytes": 674437872,
+        "thunks": 5166525
+      },
+      "allocated_bytes": 640641296,
+      "cpu_ms": 2396,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 5057098
+    },
+    "nix:x86_64-linux:billet:doc-bloomery": {
+      "accepted": {},
+      "allocated_bytes": 128833648,
+      "cpu_ms": 1088,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 918166
+    },
+    "nix:x86_64-linux:billet:doc-coverage": {
+      "accepted": {},
+      "allocated_bytes": 1846144,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 10660
+    },
+    "nix:x86_64-linux:billet:doc-docker": {
+      "accepted": {
+        "allocated_bytes": 443042032,
+        "thunks": 4278368
+      },
+      "allocated_bytes": 441058752,
+      "cpu_ms": 2171,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4278374
+    },
+    "nix:x86_64-linux:billet:doc-getting-started": {
+      "accepted": {},
+      "allocated_bytes": 48556512,
+      "cpu_ms": 204,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 328895
+    },
+    "nix:x86_64-linux:billet:doc-kubernetes": {
+      "accepted": {
+        "allocated_bytes": 435869376,
+        "thunks": 4204501
+      },
+      "allocated_bytes": 435050000,
+      "cpu_ms": 2851,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4204507
+    },
+    "nix:x86_64-linux:billet:doc-microvm-build": {
+      "accepted": {
+        "allocated_bytes": 563982544,
+        "thunks": 4922417
+      },
+      "allocated_bytes": 564085040,
+      "cpu_ms": 3290,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4922426
+    },
+    "nix:x86_64-linux:billet:doc-microvm-bundle": {
+      "accepted": {
+        "allocated_bytes": 1077222192,
+        "thunks": 9657801
+      },
+      "allocated_bytes": 1076185984,
+      "cpu_ms": 5640,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 9657883
+    },
+    "nix:x86_64-linux:billet:doc-stand-in": {
+      "accepted": {},
+      "allocated_bytes": 45065312,
+      "cpu_ms": 413,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 305650
+    },
+    "nix:x86_64-linux:billet:escaping-executable": {
+      "accepted": {},
+      "allocated_bytes": 2609760,
+      "cpu_ms": 60,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 23621
+    },
+    "nix:x86_64-linux:billet:example-outputs": {
+      "accepted": {},
+      "allocated_bytes": 51322800,
+      "cpu_ms": 562,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 374422
+    },
+    "nix:x86_64-linux:billet:guestbook-compose": {
+      "accepted": {
+        "allocated_bytes": 423628816,
+        "thunks": 4079183
+      },
+      "allocated_bytes": 423085664,
+      "cpu_ms": 3274,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4079183
+    },
+    "nix:x86_64-linux:billet:guestbook-image-budget": {
+      "accepted": {},
+      "allocated_bytes": 74355712,
+      "cpu_ms": 762,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 478692
+    },
+    "nix:x86_64-linux:billet:guestbook-kubernetes": {
+      "accepted": {
+        "allocated_bytes": 422000816,
+        "thunks": 4063263
+      },
+      "allocated_bytes": 423072896,
+      "cpu_ms": 2905,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4063263
+    },
+    "nix:x86_64-linux:billet:guestbook-overlay-conflict": {
+      "accepted": {},
+      "allocated_bytes": 75334592,
+      "cpu_ms": 594,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 504411
+    },
+    "nix:x86_64-linux:billet:guestbook-overlay-defaults": {
+      "accepted": {},
+      "allocated_bytes": 75672896,
+      "cpu_ms": 571,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 510148
+    },
+    "nix:x86_64-linux:billet:guestbook-overlay-force": {
+      "accepted": {},
+      "allocated_bytes": 76538656,
+      "cpu_ms": 725,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 510715
+    },
+    "nix:x86_64-linux:billet:guestbook-validation": {
+      "accepted": {},
+      "allocated_bytes": 98700800,
+      "cpu_ms": 1013,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 673451
+    },
+    "nix:x86_64-linux:billet:image-name-compose": {
+      "accepted": {},
+      "allocated_bytes": 1955984,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 19589
+    },
+    "nix:x86_64-linux:billet:image-name-default": {
+      "accepted": {},
+      "allocated_bytes": 2868608,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 30991
+    },
+    "nix:x86_64-linux:billet:image-name-default-invalid": {
+      "accepted": {},
+      "allocated_bytes": 74627328,
+      "cpu_ms": 697,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 504412
+    },
+    "nix:x86_64-linux:billet:image-name-explicit": {
+      "accepted": {},
+      "allocated_bytes": 4074528,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 43257
+    },
+    "nix:x86_64-linux:billet:image-name-invalid": {
+      "accepted": {},
+      "allocated_bytes": 81034368,
+      "cpu_ms": 460,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 590197
+    },
+    "nix:x86_64-linux:billet:image-name-reference": {
+      "accepted": {},
+      "allocated_bytes": 2800736,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 32140
+    },
+    "nix:x86_64-linux:billet:ir-acceptance": {
+      "accepted": {},
+      "allocated_bytes": 133265648,
+      "cpu_ms": 577,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 1233418
+    },
+    "nix:x86_64-linux:billet:kubernetes-bandwidth-live": {
+      "accepted": {
+        "allocated_bytes": 860385840,
+        "thunks": 9519867
+      },
+      "allocated_bytes": 858815008,
+      "cpu_ms": 3128,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 9519867
+    },
+    "nix:x86_64-linux:billet:kubernetes-bundle-file": {
+      "accepted": {},
+      "allocated_bytes": 8136768,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 102579
+    },
+    "nix:x86_64-linux:billet:kubernetes-catalog-bundle": {
+      "accepted": {
+        "allocated_bytes": 433182560,
+        "thunks": 4173529
+      },
+      "allocated_bytes": 431652848,
+      "cpu_ms": 2390,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4173529
+    },
+    "nix:x86_64-linux:billet:kubernetes-file": {
+      "accepted": {},
+      "allocated_bytes": 3266112,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 32821
+    },
+    "nix:x86_64-linux:billet:kubernetes-grace-boundaries": {
+      "accepted": {},
+      "allocated_bytes": 11422992,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 151840
+    },
+    "nix:x86_64-linux:billet:kubernetes-k3s": {
+      "accepted": {
+        "allocated_bytes": 422975232,
+        "thunks": 4077605
+      },
+      "allocated_bytes": 422513696,
+      "cpu_ms": 2612,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4077605
+    },
+    "nix:x86_64-linux:billet:kubernetes-mounts": {
+      "accepted": {},
+      "allocated_bytes": 6191568,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 71075
+    },
+    "nix:x86_64-linux:billet:kubernetes-namespace": {
+      "accepted": {},
+      "allocated_bytes": 6065680,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 71137
+    },
+    "nix:x86_64-linux:billet:kubernetes-network": {
+      "accepted": {},
+      "allocated_bytes": 5182592,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 59767
+    },
+    "nix:x86_64-linux:billet:kubernetes-preflight": {
+      "accepted": {},
+      "allocated_bytes": 37666048,
+      "cpu_ms": 61,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 454962
+    },
+    "nix:x86_64-linux:billet:kubernetes-workload": {
+      "accepted": {},
+      "allocated_bytes": 10823312,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 135809
+    },
+    "nix:x86_64-linux:billet:manifest-diff-errors": {
+      "accepted": {},
+      "allocated_bytes": 45868320,
+      "cpu_ms": 242,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 306985
+    },
+    "nix:x86_64-linux:billet:manifest-diff-native-paths": {
+      "accepted": {},
+      "allocated_bytes": 45730288,
+      "cpu_ms": 246,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 306996
+    },
+    "nix:x86_64-linux:billet:manifest-diff-numbers": {
+      "accepted": {},
+      "allocated_bytes": 45634384,
+      "cpu_ms": 257,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 306996
+    },
+    "nix:x86_64-linux:billet:manifest-diff-semantics": {
+      "accepted": {},
+      "allocated_bytes": 45835024,
+      "cpu_ms": 143,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 306996
+    },
+    "nix:x86_64-linux:billet:microvm-boot": {
+      "accepted": {
+        "allocated_bytes": 523735632,
+        "thunks": 4637112
+      },
+      "allocated_bytes": 523053072,
+      "cpu_ms": 2121,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4637147
+    },
+    "nix:x86_64-linux:billet:microvm-bundle-file": {
+      "accepted": {},
+      "allocated_bytes": 207206176,
+      "cpu_ms": 360,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 1700823
+    },
+    "nix:x86_64-linux:billet:microvm-catalog-bundle": {
+      "accepted": {
+        "allocated_bytes": 1068330352,
+        "thunks": 9557097
+      },
+      "allocated_bytes": 1067824976,
+      "cpu_ms": 3721,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 9557165
+    },
+    "nix:x86_64-linux:billet:microvm-configuration": {
+      "accepted": {},
+      "allocated_bytes": 176945264,
+      "cpu_ms": 441,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 1273383
+    },
+    "nix:x86_64-linux:billet:microvm-file": {
+      "accepted": {},
+      "allocated_bytes": 83179792,
+      "cpu_ms": 210,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 644402
+    },
+    "nix:x86_64-linux:billet:microvm-full-boot": {
+      "accepted": {
+        "allocated_bytes": 522598144,
+        "thunks": 4623304
+      },
+      "allocated_bytes": 522591536,
+      "cpu_ms": 2104,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 4623335
+    },
+    "nix:x86_64-linux:billet:missing-executable": {
+      "accepted": {},
+      "allocated_bytes": 2679696,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 23529
+    },
+    "nix:x86_64-linux:billet:missing-init-executable": {
+      "accepted": {},
+      "allocated_bytes": 2860800,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 29563
+    },
+    "nix:x86_64-linux:billet:missing-probe-executable": {
+      "accepted": {},
+      "allocated_bytes": 2886976,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 29569
+    },
+    "nix:x86_64-linux:billet:nixos": {
+      "accepted": {},
+      "allocated_bytes": 16175856,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 210021
+    },
+    "nix:x86_64-linux:billet:nixos-boot": {
+      "accepted": {
+        "allocated_bytes": 413062784,
+        "thunks": 3942208
+      },
+      "allocated_bytes": 411560096,
+      "cpu_ms": 1879,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 3942208
+    },
+    "nix:x86_64-linux:billet:non-executable": {
+      "accepted": {},
+      "allocated_bytes": 2459472,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 23620
+    },
+    "nix:x86_64-linux:billet:oci-acceptance": {
+      "accepted": {},
+      "allocated_bytes": 115786272,
+      "cpu_ms": 773,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 789160
+    },
+    "nix:x86_64-linux:billet:oci-custom-layer-budget": {
+      "accepted": {},
+      "allocated_bytes": 47649904,
+      "cpu_ms": 106,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 336876
+    },
+    "nix:x86_64-linux:billet:oci-layer-budget-validation": {
+      "accepted": {},
+      "allocated_bytes": 74836096,
+      "cpu_ms": 378,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 504411
+    },
+    "nix:x86_64-linux:billet:oci-layer-limit": {
+      "accepted": {},
+      "allocated_bytes": 39845552,
+      "cpu_ms": 75,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 237863
+    },
+    "nix:x86_64-linux:billet:protected-container-mounts": {
+      "accepted": {},
+      "allocated_bytes": 136099088,
+      "cpu_ms": 699,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 1058911
+    },
+    "nix:x86_64-linux:billet:public-flake": {
+      "accepted": {},
+      "allocated_bytes": 147865104,
+      "cpu_ms": 813,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 927644
+    },
+    "nix:x86_64-linux:billet:public-format": {
+      "accepted": {},
+      "allocated_bytes": 107428272,
+      "cpu_ms": 677,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 709522
+    },
+    "nix:x86_64-linux:billet:public-format-rejects": {
+      "accepted": {},
+      "allocated_bytes": 108076608,
+      "cpu_ms": 686,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 709766
+    },
+    "nix:x86_64-linux:billet:public-formatter": {
+      "accepted": {},
+      "allocated_bytes": 71826048,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 257095
+    },
+    "nix:x86_64-linux:billet:rejection-diagnostics": {
+      "accepted": {},
+      "allocated_bytes": 75288304,
+      "cpu_ms": 373,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 504471
+    },
+    "nix:x86_64-linux:billet:unix": {
+      "accepted": {},
+      "allocated_bytes": 24320928,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 304136
+    },
+    "nix:x86_64-linux:billet:unix-boot": {
+      "accepted": {
+        "allocated_bytes": 411155248,
+        "thunks": 3941078
+      },
+      "allocated_bytes": 410392768,
+      "cpu_ms": 1739,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 3941078
+    },
+    "nix:x86_64-linux:billet:validate-bundle": {
+      "accepted": {},
+      "allocated_bytes": 33912048,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 140246
+    },
+    "nix:x86_64-linux:billet:validate-service": {
+      "accepted": {},
+      "allocated_bytes": 2907216,
+      "cpu_ms": 0,
+      "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+      "thunks": 30637
+    }
+  },
+  "plans": {
+    "x86_64-linux": {
+      "1bee3f3031cb08755750b997f2a3beb6cd698ed2150ca5249a929cebce15d810": {
+        "allocated_bytes": 7766159152,
+        "cpu_ms": 34289,
+        "inputs": "f1a76a3c8b444eaccd8be3b8b52f10bfa075f5e463c74ad6186557a1762a7005",
+        "thunks": 79365123
+      }
+    }
+  },
+  "schema_version": 1
+}
