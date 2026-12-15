@@ -14,6 +14,11 @@ specifications. The CI script runs the root, test, and example flakes through
 their public entry points. The [documentation qualification](documentation.md)
 executes the commands in the user documentation.
 
+Both Bloomery workspaces check for slow waits and yanked dependencies and
+compare test durations and Nix evaluation costs with reviewed baselines. CI
+reads these summaries without updating them. Dependency updates use a seven-day
+publication cooldown.
+
 ### CI app
 
 The test flake exports `apps.<system>.ci`; the public root does not export apps.

@@ -630,3 +630,10 @@ title = "Select x86_64 software emulation settings (BI004, BI011)"
 manual = false
 design = "design/microvm.md#vm-resources-and-shutdown"
 ears = { type = "event", trigger = "an x86_64-linux Billet selects TCG acceleration", system = "Billet", action = "enable ACPI and load the evdev and ACPI power button modules" }
+
+[[requirements]]
+id = "BILLET-IR-MICROVM-091"
+title = "Calibrate the x86_64 emulated guest clock (BI004, BI011)"
+manual = false
+design = "design/microvm.md#vm-resources-and-shutdown"
+ears = { type = "event", trigger = "an x86_64-linux Billet selects TCG acceleration", system = "Billet", action = "pass -icount shift=auto to QEMU for instruction-based virtual time" }

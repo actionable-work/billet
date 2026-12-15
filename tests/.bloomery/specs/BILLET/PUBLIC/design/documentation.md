@@ -35,7 +35,8 @@ output after the documented commands finish.
 A scenario whose last documented command keeps running, such as a foreground
 Compose project or guest console, declares the output that proves success. The
 session runner stops the whole process group after that output appears and fails
-when the session exits or times out first.
+when the session exits or times out first. The microVM readiness probe discards
+its response body so only the report guest can satisfy the inventory assertion.
 
 Scenarios run where their consumer exists: Docker and Compose in a NixOS VM with
 the Docker daemon and Compose plugin, Kubernetes in a NixOS VM with K3s, and

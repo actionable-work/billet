@@ -16,7 +16,7 @@
     then "x86_64-linux"
     else "aarch64-linux";
   # A TCG guest for each supported Linux system, evaluated on every builder.
-  tcg = system:
+  tcg = lib.genAttrs ["aarch64-linux" "x86_64-linux"] (system:
     (billetLib.mkBillet {
       pkgs = import pkgs.path {inherit system;};
       modules = [
@@ -24,10 +24,10 @@
         {microvm.acceleration = "tcg";}
       ];
     })
-    .microvm;
-  foreign = tcg foreignSystem;
+    .microvm);
+  foreign = tcg.${foreignSystem};
   emulates = system: machineOpts: kernelModules: let
-    inherit (tcg system) configuration;
+    inherit (tcg.${system}) configuration;
   in
     configuration.microvm.qemu.machineOpts
     == machineOpts
@@ -67,11 +67,13 @@
       accel = "tcg";
       acpi = "on";
     } ["evdev" "button"];
+    "MICROVM-091" = tcg.x86_64-linux.configuration.microvm.qemu.extraArgs == ["-icount" "shift=auto"];
   };
   qualification.passthru.bloomery = [
     "BILLET-IR-MICROVM-088"
     "BILLET-IR-MICROVM-089"
     "BILLET-IR-MICROVM-090"
+    "BILLET-IR-MICROVM-091"
     "BILLET-IR-TARGETS-086"
     "BILLET-IR-TARGETS-087"
   ];

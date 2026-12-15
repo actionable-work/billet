@@ -111,13 +111,22 @@
       }
       // lib.optionalAttrs tcg {
         cpu = "max";
-        qemu.machineOpts =
-          {accel = "tcg";}
-          // (
-            if system == "aarch64-linux"
-            then {gic-version = "max";}
-            else {acpi = "on";}
-          );
+        qemu =
+          if system == "aarch64-linux"
+          then {
+            machineOpts = {
+              accel = "tcg";
+              gic-version = "max";
+            };
+          }
+          else {
+            machineOpts = {
+              accel = "tcg";
+              acpi = "on";
+            };
+            # Host preemption can break Linux PIT calibration under TCG.
+            extraArgs = ["-icount" "shift=auto"];
+          };
       };
     systemd.services.billet = {
       description = "Billet application";

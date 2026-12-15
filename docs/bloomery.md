@@ -79,6 +79,13 @@ building images:
 nix develop --command bloomery check
 ```
 
+The catalog-report example also checks for slow waits and yanked crates and
+tracks test duration and Nix evaluation cost. Run
+`nix develop --command bloomery sync` after manifest changes to refresh the lock
+and yank snapshot. The seven-day cooldown applies to dependency updates. Use
+`nix develop --command bloomery check --no-write` to verify the checked-in
+baselines as CI does.
+
 Build an artifact for an entry, such as the bundle's Compose project:
 
 <!-- doctest: bloomery-build -->

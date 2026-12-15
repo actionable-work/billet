@@ -52,4 +52,5 @@ guest hostnames, native forwarding, destination resolution and network ordering
 uses an unrealizable application program (073). The Linux check compares the
 packaged settings, manifests and runner references (074–076), then boots both
 bundled guests and reads the inventory at the host listener and the report
-console (077–078).
+console (077–078). Each emulated guest gets its own readiness deadline. Keep the
+catalog running while the report boots and queries it.

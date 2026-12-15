@@ -46,15 +46,19 @@ the numeric settings at boot.
 
 Use QEMU with KVM by default. The optional `microvm.acceleration = "tcg"`
 selects software emulation on the same architecture, with the maximum GIC
-version on aarch64-linux and ACPI on x86_64-linux. Use one vCPU per rounded-up
-core of the declared CPU limit and cap the profile at 64 vCPUs. Round the
-application memory limit up to MiB and add 512 MiB of guest overhead, with a
-maximum application limit of 1 TiB. When that total is exactly 2048 MiB,
-allocate 2049 MiB instead because QEMU hangs with exactly 2 GiB of guest memory.
-Use systemd CPU and memory limits for the primary service, with a one-second CPU
-quota period and a quota expressed to millicore precision. CPU and memory
-requests remain available to the consumer in the manifest and each receives an
-advisory.
+version on aarch64-linux and ACPI on x86_64-linux. For x86_64 TCG, use QEMU
+instruction counting with automatic clock adjustment (091). This keeps the
+emulated timer and timestamp counter in step for early Linux calibration when a
+busy host deschedules QEMU. The cost is that QEMU runs every vCPU on one host
+thread under instruction counting, and guest time follows executed instructions
+rather than the host clock. Use one vCPU per rounded-up core of the declared CPU
+limit and cap the profile at 64 vCPUs. Round the application memory limit up to
+MiB and add 512 MiB of guest overhead, with a maximum application limit of 1
+TiB. When that total is exactly 2048 MiB, allocate 2049 MiB instead because QEMU
+hangs with exactly 2 GiB of guest memory. Use systemd CPU and memory limits for
+the primary service, with a one-second CPU quota period and a quota expressed to
+millicore precision. CPU and memory requests remain available to the consumer in
+the manifest and each receives an advisory.
 
 Use systemd control-group cleanup, the declared stop signal, and the declared
 grace period. A zero grace period uses a one-microsecond timeout because systemd
@@ -123,6 +127,6 @@ secret boundary, so the test supplies none.
 | 086     | The probe executable named by the guest's manifest is an executable file in the guest store and prints its marker when the guest script runs it.           |
 | 087     | The initialization executable named by the guest's manifest is an executable file in the guest store.                                                      |
 
-Records 088–090 cover cross-system evaluation of the runner for the other
+Records 088–091 cover cross-system evaluation of the runner for the other
 supported Linux system and the TCG settings of both systems, as described in the
 [target contract](targets.md#cross-system-evaluation).

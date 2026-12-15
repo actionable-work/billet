@@ -136,23 +136,27 @@ in {
         cat catalog/console.log report/console.log 2>/dev/null | tr -d '\r' || true
       }
       trap diagnose EXIT
-      (cd catalog && exec timeout -k 5s 250s ${live.bundle}/guests/catalog/runner/bin/microvm-run) </dev/null >catalog/console.log 2>&1 &
+      (cd catalog && exec ${live.bundle}/guests/catalog/runner/bin/microvm-run) </dev/null >catalog/console.log 2>&1 &
       catalog_pid=$!
+      deadline=$((SECONDS + 420))
       inventory='{"items":[{"inStock":true,"sku":"notebook"}]}'
       until test "$(curl -fsS --max-time 2 http://127.0.0.1:18080/items.json 2>/dev/null)" = "$inventory"; do
         kill -0 "$catalog_pid"
+        if (( SECONDS >= deadline )); then echo "Catalog did not serve inventory"; exit 1; fi
         sleep 1
       done
-      (cd report && exec timeout -k 5s 180s ${live.bundle}/guests/report/runner/bin/microvm-run) </dev/null >report/console.log 2>&1 &
+      (cd report && exec ${live.bundle}/guests/report/runner/bin/microvm-run) </dev/null >report/console.log 2>&1 &
       report_pid=$!
+      deadline=$((SECONDS + 420))
       until grep -Fq "$inventory" report/console.log; do
+        kill -0 "$catalog_pid"
         kill -0 "$report_pid"
+        if (( SECONDS >= deadline )); then echo "Report did not print inventory"; exit 1; fi
         sleep 1
       done
       cleanup
-      mkdir -p "$out"
-      cp catalog/console.log "$out/catalog.log"
-      cp report/console.log "$out/report.log"
+      # Keep timestamps and boot IDs out of the output compared by Nix rebuilds.
+      echo "$inventory" > "$out"
       trap - EXIT
     '';
 }

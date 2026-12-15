@@ -70,7 +70,7 @@
       "manifest_path": "packages/rust/billet_vm_compose/Cargo.toml",
       "name": "billet-vm-compose",
       "overall_score": 99.57,
-      "sloc": 995,
+      "sloc": 999,
       "subscores": {
         "complexity": 0.0,
         "crateSize": 0.0,
@@ -83,7 +83,7 @@
       "manifest_path": "packages/rust/billet_vm_kubernetes/Cargo.toml",
       "name": "billet-vm-kubernetes",
       "overall_score": 99.83,
-      "sloc": 657,
+      "sloc": 658,
       "subscores": {
         "complexity": 0.0,
         "crateSize": 0.0,
@@ -93,7 +93,7 @@
       }
     }
   ],
-  "input_digest": "b588da65f00a0e33d44dfa3e650b2feea3f96539f4d70940c1750ffbeae55005",
+  "input_digest": "fc2e4b0bfe0f8666b7c444fdb9462d9cd2fd634ff5db8d2a85e87ab9ea3b50bb",
   "policy": {
     "scoring": {
       "crateSlocLimit": 1500,
@@ -119,7 +119,7 @@
   "workspace": {
     "crate_count": 7,
     "overall_score": 98.23,
-    "sloc": 4053,
+    "sloc": 4058,
     "subscores": {
       "complexity": 0.94,
       "crateSize": 0.2,

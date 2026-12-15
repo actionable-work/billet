@@ -6,6 +6,7 @@
 use billet_vm::guest::{Params, items, json, single, succeed, text, wait_for, wait_until_succeeds};
 use serde_json::Value;
 
+const MIN_CAPACITY_RATIO: f64 = 1.5;
 const KUBECTL: &str = "k3s kubectl -n default";
 
 fn pod_ip(workload: &str) -> String {
@@ -100,11 +101,12 @@ fn through(client: &str, target: &str, reverse: bool, warmup: u64, duration: u64
         .expect("bits per second")
 }
 
-/// containerd supplies up to 2^32-1 initial burst bits. Allow twice the
-/// estimated drain time so the measurement covers sustained traffic.
+/// Drain containerd's initial burst under continuous load. Across VMs a
+/// short peak can overstate sustained capacity when the host is busy.
 fn warmup(uncapped: f64, limit: f64) -> u64 {
-    let burst = 2.0 * f64::from(u32::MAX);
-    let drain = (burst / (uncapped - limit)).ceil() as u64;
+    // Discount the control rate before subtracting the bucket refill rate.
+    let capacity = (uncapped / 2.0).max(limit * MIN_CAPACITY_RATIO);
+    let drain = (f64::from(u32::MAX) / (capacity - limit)).ceil() as u64;
     drain.max(3)
 }
 
@@ -122,7 +124,7 @@ pub fn measure(p: &Params, route: &str, direction: &str, baseline: &str, capped:
     let uncapped = wait_for(240, "uncapped route capacity", &[], || {
         let rate = through(&client, baseline, reverse, 1, 3);
         eprintln!("{route} {direction}: baseline={rate:.0}, limit={limit}");
-        (rate > limit * 1.5).then_some(rate)
+        (rate > limit * MIN_CAPACITY_RATIO).then_some(rate)
     });
     let warmup = warmup(uncapped, limit);
     let measured = through(&client, capped, reverse, warmup, 6);

@@ -674,11 +674,17 @@ fn upgrade_logs(c: &Compose, container: &str, version: &str) {
         ),
         30,
     );
-    std::thread::sleep(std::time::Duration::from_secs(2));
-    assert_eq!(
-        succeed(&c.docker(&format!("logs {container} 2>&1"))),
-        format!("{line}\n")
-    );
+    // The log must hold exactly this line, and still only this line a moment
+    // later, so a duplicate or late error line fails the check.
+    for pass in 0..2 {
+        if pass > 0 {
+            std::thread::sleep(std::time::Duration::from_secs(1));
+        }
+        assert_eq!(
+            succeed(&c.docker(&format!("logs {container} 2>&1"))),
+            format!("{line}\n")
+        );
+    }
 }
 
 fn upgrade(c: &Compose) {
