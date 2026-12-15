@@ -167,7 +167,10 @@ manifests. Run the Kubernetes maximum profile against a pinned Linux cluster
 with an uncapped baseline and concurrent flows. Measure sustained rates after
 bursts over direct IPv4/TCP Pod traffic from same-node and cross-node peers and
 from a host outside the cluster with a route to the target node's Pod CIDR. Keep
-live throughput results separate from manifest and annotation assertions.
+live throughput results separate from manifest and annotation assertions. Wait
+for Flannel subnet configuration on both nodes before scheduling peers. Allow
+bounded retries for the uncapped control to demonstrate saturation capacity
+above 1.5 times the limit. Never retry a failing capped measurement.
 
 | `BILLET-IR-BANDWIDTH` records | Witness                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

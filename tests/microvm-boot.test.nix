@@ -105,7 +105,8 @@
         echo 'runner declares a guest network device'; exit 1
       fi
 
-      timeout -k 5s 180s ${bundle}/runner/bin/microvm-run </dev/null > console.log 2>&1 &
+      bootDeadline=$((SECONDS + 900))
+      timeout -k 10s 1210s ${bundle}/runner/bin/microvm-run </dev/null > console.log 2>&1 &
       pid=$!
       cleanup() {
         kill "$pid" 2>/dev/null || true
@@ -115,20 +116,29 @@
 
       until grep -Eq '(^|: )BILLET_GUEST_READY ${digest}[[:space:]]*$' console.log &&
         grep -Fq 'Multi-User System' console.log; do
+        if (( SECONDS >= bootDeadline )); then echo "Timed out waiting for guest readiness"; exit 1; fi
         kill -0 "$pid"
         if grep -Eq "BILLET_GUEST_FAILED|systemctl status billet.service" console.log; then exit 1; fi
         sleep 1
       done
 
       echo 'Guest reached multi-user.target and reported the canonical manifest digest'
-      # Device discovery can finish after multi-user.target. Send a second
-      # power event if the first arrived before logind was watching the button.
-      timeout 20s ${bundle}/runner/bin/microvm-shutdown || timeout 45s ${bundle}/runner/bin/microvm-shutdown
+      # The runner sends one power event and waits for QMP to disappear.
+      # Retry an unobserved button press, never an in-progress shutdown.
+      stopDeadline=$((SECONDS + 300))
+      while kill -0 "$pid" 2>/dev/null; do
+        if (( SECONDS >= stopDeadline )); then echo "Timed out waiting for guest exit"; exit 1; fi
+        if grep -Eq 'BILLET_GUEST_STOPPED|Stopped target .*Multi-User System' console.log; then
+          sleep 1
+        else
+          timeout -k 5s 30s ${bundle}/runner/bin/microvm-shutdown || test "$?" -eq 124
+        fi
+      done
       wait "$pid"
       grep -Eq '(^|: )BILLET_GUEST_STOPPED[[:space:]]*$' console.log
-      mkdir -p "$out"
-      cp console.log "$out/console.log"
       trap - EXIT
+      tr -d '\r' <console.log
+      echo ${digest} > "$out"
     '';
 in {
   "billet:microvm-boot" = boot "billet-microvm-boot" fixture {

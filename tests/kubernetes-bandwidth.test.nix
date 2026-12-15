@@ -148,7 +148,10 @@ in {
     testScript = {nodes, ...}: ''
       check = "${checkers.kubernetes}/bin/billet-vm-kubernetes"
       start_all()
-      server.wait_for_unit("k3s.service")
+      # Node Ready can precede Flannel writing its CNI configuration.
+      for node in [server, worker]:
+          node.wait_for_unit("k3s.service", timeout=600)
+          node.wait_until_succeeds("grep -q '^FLANNEL_SUBNET=.' /run/flannel/subnet.env", timeout=600)
       cidr, baseline, capped = server.succeed(f"{check} kubernetes-bandwidth-setup ${parameters}", timeout=900).split()
       external.succeed(f"{check} kubernetes-bandwidth-route {cidr} ${nodes.server.networking.primaryIPAddress}")
       for route, machine in [("same-node", server), ("cross-node", server), ("external", external)]:

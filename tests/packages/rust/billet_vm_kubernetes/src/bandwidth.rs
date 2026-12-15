@@ -3,7 +3,7 @@
 //! `setup` runs on the server and prints the server pod CIDR and the baseline
 //! and capped pod addresses. The driver passes them to `route` on the external
 //! node and to `measure`, which runs on the node that originates the traffic.
-use billet_vm::guest::{Params, items, json, single, succeed, text, wait_until_succeeds};
+use billet_vm::guest::{Params, items, json, single, succeed, text, wait_for, wait_until_succeeds};
 use serde_json::Value;
 
 const KUBECTL: &str = "k3s kubectl -n default";
@@ -117,11 +117,13 @@ pub fn measure(p: &Params, route: &str, direction: &str, baseline: &str, capped:
     };
     let limit = limit as f64;
     let client = client(p, route);
-    let uncapped = through(&client, baseline, reverse, 1, 3);
-    assert!(
-        uncapped > limit * 1.5,
-        "baseline {uncapped:.0} cannot distinguish limit {limit}"
-    );
+    // Under contention a route may not yet have enough spare capacity
+    // to distinguish shaping from host load. Only retry the control.
+    let uncapped = wait_for(240, "uncapped route capacity", &[], || {
+        let rate = through(&client, baseline, reverse, 1, 3);
+        eprintln!("{route} {direction}: baseline={rate:.0}, limit={limit}");
+        (rate > limit * 1.5).then_some(rate)
+    });
     let warmup = warmup(uncapped, limit);
     let measured = through(&client, capped, reverse, warmup, 6);
     eprintln!("{route} {direction}: uncapped={uncapped:.0}, capped={measured:.0}, limit={limit}");
