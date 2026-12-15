@@ -135,6 +135,11 @@
   in
     billet
     // {
+      nixos = import ./nixos.nix {
+        inherit pkgs system;
+        members.${ir.identity.name} = ir;
+        structureDiagnostics = [];
+      };
       ociImage = oci.image;
       ociLayout = oci.layout;
       dockerImage = oci.archive;

@@ -1,0 +1,324 @@
+schema_version = 1
+group = "NIXOS"
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-001"
+title = "Use the selected systemd unit name (BI004, BI011)"
+manual = false
+design = "design/nixos.md#artifact"
+ears = { type = "event", trigger = "a host name override is supplied", system = "Billet", action = "use the selected systemd unit name" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-002"
+title = "Reject the duplicate unit (BI004, BI011)"
+manual = false
+design = "design/nixos.md#artifact"
+ears = { type = "event", trigger = "members select the same unit", system = "Billet", action = "reject the duplicate unit" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-003"
+title = "Refuse the host module (BI004, BI011)"
+manual = false
+design = "design/nixos.md#artifact"
+ears = { type = "event", trigger = "a user is nonnumeric", system = "Billet", action = "refuse the host module" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-004"
+title = "Express millicores as a systemd quota (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a CPU limit is declared", system = "Billet", action = "express millicores as a systemd quota" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-005"
+title = "Set MemoryMax in bytes (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a memory limit is declared", system = "Billet", action = "set MemoryMax in bytes" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-006"
+title = "Set TimeoutStopSec (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a grace interval is declared", system = "Billet", action = "set TimeoutStopSec" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-007"
+title = "Set KillSignal (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a shutdown signal is declared", system = "Billet", action = "set KillSignal" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-008"
+title = "Select on-failure restart (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "retries are enabled", system = "Billet", action = "select on-failure restart" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-009"
+title = "Select no restart (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "restart is disabled", system = "Billet", action = "select no restart" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-010"
+title = "Use the initial delay for RestartSec (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a delay is configured", system = "Billet", action = "use the initial delay for RestartSec" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-011"
+title = "Set RestartPreventExitStatus (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "exit codes are excluded", system = "Billet", action = "set RestartPreventExitStatus" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-012"
+title = "Bound each ExecStartPre by its timeout (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "steps are supplied", system = "Billet", action = "bound each ExecStartPre by its timeout" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-013"
+title = "Set TimeoutStartSec (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a startup allowance is declared", system = "Billet", action = "set TimeoutStartSec" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-014"
+title = "Restrict socket creation to AF_UNIX (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "public egress is denied", system = "Billet", action = "restrict socket creation to AF_UNIX" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-015"
+title = "Refuse module access (BI003, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "a required source is absent", system = "Billet", action = "refuse module access" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-016"
+title = "Reject the source (BI003, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "a secret source is relative", system = "Billet", action = "reject the source" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-017"
+title = "Refuse environment delivery (BI003, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "environment secret delivery is requested", system = "Billet", action = "refuse environment delivery" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-018"
+title = "Identify the probe as consumer policy (BI004, BI011)"
+manual = false
+design = "design/nixos.md#diagnostics"
+ears = { type = "event", trigger = "a probe is supplied", system = "Billet", action = "identify the probe as consumer policy" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-019"
+title = "Report reservation gaps (BI004, BI011)"
+manual = false
+design = "design/nixos.md#diagnostics"
+ears = { type = "event", trigger = "resource requests are present", system = "Billet", action = "report reservation gaps" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-020"
+title = "Report unenforced size (BI004, BI011)"
+manual = false
+design = "design/nixos.md#diagnostics"
+ears = { type = "event", trigger = "persistent storage is requested", system = "Billet", action = "report unenforced size" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-021"
+title = "Report durable restart gaps (BI004, BI011)"
+manual = false
+design = "design/nixos.md#diagnostics"
+ears = { type = "event", trigger = "restart is enabled", system = "Billet", action = "report durable restart gaps" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-022"
+title = "Start the imported unit at multi-user (BI004, BI011)"
+manual = false
+design = "design/nixos.md#artifact"
+ears = { type = "event", trigger = "the host boots", system = "Billet", action = "start the imported unit at multi-user" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-023"
+title = "Run under its specified UID (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a process has a numeric user", system = "Billet", action = "run under its specified UID" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-024"
+title = "Run under its specified GID (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a process has a numeric group and serves no Unix sockets", system = "Billet", action = "run under its specified GID" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-025"
+title = "Deliver literal argv (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "arguments include shell metacharacters", system = "Billet", action = "deliver literal argv" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-026"
+title = "Deliver the literal environment value (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "an environment value includes specifiers", system = "Billet", action = "deliver the literal environment value" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-027"
+title = "Start in that directory (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "a working directory is declared", system = "Billet", action = "start in that directory" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-028"
+title = "Execute them in order before the process (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "multiple init steps are supplied", system = "Billet", action = "execute them in order before the process" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-029"
+title = "Provide writable state storage (BI003, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "persistent disk is requested", system = "Billet", action = "provide writable state storage" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-030"
+title = "Provide writable runtime storage (BI003, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "ephemeral memory is requested", system = "Billet", action = "provide writable runtime storage" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-031"
+title = "Expose the host file at the declared target (BI003, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "a file reference has a host mapping", system = "Billet", action = "expose the host file at the declared target" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-032"
+title = "Suppress retries for configuration errors (BI004, BI011)"
+manual = false
+design = "design/nixos.md#service"
+ears = { type = "event", trigger = "the process exits with an excluded status", system = "Billet", action = "render a unit that stays failed with zero automatic restarts" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-033"
+title = "Assign the declared uid to that user (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "a dedicated user name is selected", system = "Billet", action = "assign the declared UID to that user" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-034"
+title = "Assign the declared gid to that group (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "a dedicated group name is selected", system = "Billet", action = "assign the declared GID to that group" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-035"
+title = "Refuse implicit sharing (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "two members default to nobody", system = "Billet", action = "refuse implicit sharing" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-036"
+title = "Refuse implicit uid reuse (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "two dedicated members use the same UID", system = "Billet", action = "refuse implicit UID reuse" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-037"
+title = "Render both units (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "identical accounts explicitly allow sharing", system = "Billet", action = "render both units" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-038"
+title = "Warn about shared identity (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "a single service defaults to nobody", system = "Billet", action = "warn about shared identity" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-039"
+title = "Identify both systemd start limit settings (BI004, BI011)"
+manual = false
+design = "design/nixos.md#host-policy"
+ears = { type = "event", trigger = "restart is enabled", system = "Billet", action = "identify both systemd start limit settings" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-040"
+title = "Set the account primary group (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "a dedicated group name is selected", system = "Billet", action = "set the user account primary group to that name" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-041"
+title = "Refuse the account (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "an unsafe account name is selected", system = "Billet", action = "refuse the account" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-042"
+title = "Refuse the allocation (BI004, BI011)"
+manual = false
+design = "design/nixos.md#accounts"
+ears = { type = "event", trigger = "different UIDs claim one user name", system = "Billet", action = "refuse the allocation" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-043"
+title = "Isolate the file bind from the second unit (BI004, BI011)"
+manual = false
+design = "design/nixos.md#host-policy"
+ears = { type = "event", trigger = "a second unit runs alongside a file consumer", system = "Billet", action = "isolate the file bind from the second unit" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-044"
+title = "Set persistent storage mode to 0700 (BI004, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "a persistent claim is bound", system = "Billet", action = "set mode 0700 at both the host directory and the service mount point" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-045"
+title = "Assign persistent storage to the service UID (BI004, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "a persistent claim is bound", system = "Billet", action = "assign the service UID at both the host directory and the service mount point" }
+
+[[requirements]]
+id = "BILLET-IR-NIXOS-046"
+title = "Assign persistent storage to the service group (BI004, BI011)"
+manual = false
+design = "design/nixos.md#files"
+ears = { type = "event", trigger = "a persistent claim is bound", system = "Billet", action = "assign the service process GID at both the host directory and the service mount point" }
