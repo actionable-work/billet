@@ -1,0 +1,21 @@
+{
+  "accepted_ms": {},
+  "measured_checks": [
+    "nix:x86_64-linux:billet:catalog-report:validate",
+    "nix:x86_64-linux:billet:catalog:validate",
+    "nix:x86_64-linux:billet:report:validate",
+    "nix:x86_64-linux:catalog:bans",
+    "nix:x86_64-linux:catalog:bin",
+    "nix:x86_64-linux:catalog:check",
+    "nix:x86_64-linux:catalog:clippy",
+    "nix:x86_64-linux:catalog:doc",
+    "nix:x86_64-linux:catalog:licenses",
+    "nix:x86_64-linux:catalog:test",
+    "nix:x86_64-linux:catalog:unused-dependencies",
+    "nix:x86_64-linux:workspace:default-features",
+    "nix:x86_64-linux:workspace:dependencies",
+    "nix:x86_64-linux:workspace:lock",
+    "nix:x86_64-linux:workspace:yanked"
+  ],
+  "schema_version": 1
+}

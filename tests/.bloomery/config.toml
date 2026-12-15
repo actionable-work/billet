@@ -1,4 +1,4 @@
-version = 2
+version = 3
 
 [build]
 cargoLock = "Cargo.lock"
@@ -12,7 +12,7 @@ unify = true
 clippy = []
 doc = ["-Dwarnings"]
 doctest = []
-rustc = ["-Copt-level=3"]
+rustc = []
 test = []
 
 [build.toolchain]
@@ -25,6 +25,7 @@ stdenv = "stdenv"
 
 [checks]
 enable = true
+profile = "dev"
 
 [checks.bans]
 allow = []
@@ -63,6 +64,12 @@ size = 20
 [checks.crates]
 enable = true
 
+[checks.evalCost]
+allocatedBytes = 268435456
+enable = true
+regressionPercent = 10
+thunks = 2000000
+
 [checks.licenses]
 allow = []
 deny = []
@@ -78,8 +85,18 @@ enable = true
 [checks.packages]
 enable = true
 
+[checks.slowTests]
+enable = true
+playwrightRoots = ["packages/playwright"]
+thresholdMs = 1000
+
 [checks.specifications]
 enable = true
+maxRequirementsPerTest = 5
+maxTestsPerRequirement = 5
+maxUntiedTests = 0
+requireCrateOwnership = false
+untiedTests = "report"
 
 [checks.specifications.testExceptions.acceptance_fixtures]
 maxRequirements = 64
@@ -112,9 +129,9 @@ path = "consumer-boundaries.test.nix"
 reason = "Four derivations assert protected mounts, bundle links, Kubernetes grace and the Compose CPU Engine request separately. The consumer boundaries design identifies each witness."
 
 [checks.specifications.testExceptions.cross_system]
-maxRequirements = 9
+maxRequirements = 10
 path = "systems.test.nix"
-reason = "A keyed pure assertion per record checks darwin IR and reports, the runner of the other supported Linux system, and the TCG settings of both Linux systems. The harness checks each darwin selector diagnostic separately. The target design identifies the witnesses."
+reason = "A keyed pure assertion per record checks darwin IR and reports, the runner of the other supported Linux system, and the TCG settings of both Linux systems including the x86_64 virtual clock. The harness checks each darwin selector diagnostic separately. The target design identifies the witnesses."
 
 [checks.specifications.testExceptions.documentation]
 maxRequirements = 37
@@ -181,8 +198,21 @@ maxRequirements = 44
 path = "unix.test.nix"
 reason = "The Unix design maps 001–022 to declaration, graph, renderer and refusal assertions and 023–025 to live VM checks of peer identity and access. Records 026–034 inspect dependency and group resolution. The VM checks ownership, peer refusal, file isolation and restart independence for 035–042. Assertions for 043–044 check refusal and field diagnostics for missing GIDs and reserved names."
 
-[checks.unusedDependencies]
+[checks.testDuration]
+baseline = ".bloomery/test-duration-summary.json"
+binaryMs = 15000
+checkMs = 180000
 enable = true
+maxExceptionsPerCrate = 5
+playwrightTestMs = 10000
+regressionMs = 2000
+regressionPercent = 50
+rustTestMs = 5000
+
+[checks.unusedDependencies]
+compiler = true
+enable = true
+exceptions = []
 
 [checks.vulnerabilities]
 ignoreAdvisories = []
@@ -194,6 +224,9 @@ unmaintained = "warn"
 unsound = "warn"
 
 [checks.workspaceDependencies]
+enable = true
+
+[checks.yanked]
 enable = true
 
 [devShell]
@@ -261,3 +294,7 @@ paths = ["packages/rust/**/*.rs"]
 
 [specs]
 dir = "specs"
+
+[sync]
+cooldownDays = 7
+cooldownExempt = []

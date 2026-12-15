@@ -170,7 +170,10 @@ from a host outside the cluster with a route to the target node's Pod CIDR. Keep
 live throughput results separate from manifest and annotation assertions. Wait
 for Flannel subnet configuration on both nodes before scheduling peers. Allow
 bounded retries for the uncapped control to demonstrate saturation capacity
-above 1.5 times the limit. Never retry a failing capped measurement.
+above 1.5 times the limit. Estimate the burst drain time under continuous
+traffic at half the observed control rate, with a floor of 1.5 times the limit.
+This discounts short peaks before subtracting the refill rate. Never retry a
+failing capped measurement.
 
 | `BILLET-IR-BANDWIDTH` records | Witness                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
