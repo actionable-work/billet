@@ -58,7 +58,8 @@ for dedicated accounts. Preserve numeric account IDs. Reserve nobody and nogroup
 for the default pair and warn on that shared identity. Reject duplicate UIDs
 unless allowSharedUsers explicitly permits identical account mappings. Reject
 unsafe names and conflicting allocations even with consent. Sharing removes UID
-isolation.
+isolation. A socket server overrides the process group as described in the Unix
+host design, leaving the account intact.
 
 ## Host policy
 

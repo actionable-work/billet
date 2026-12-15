@@ -8,6 +8,8 @@
   userNames ? {},
   groupNames ? {},
   allowSharedUsers ? false,
+  socketGroups ? {},
+  socketDependency ? "wants",
   secretSources ? {},
   restartPreventExitStatus ? {},
 }: let
@@ -31,6 +33,7 @@
     then "nogroup"
     else groupNames.${name} or (unit name);
   safeName = value: builtins.isString value && builtins.match "[a-z_][a-z0-9_-]{0,30}" value != null && !builtins.elem value ["root" "nobody" "nogroup"];
+  unix = import ./unix.nix {inherit lib members socketGroups socketDependency safeName;};
   conflicts = name:
     lib.any (other:
       name
@@ -110,6 +113,9 @@
     map (item: item // {field = "services.${name}.${item.field}";}) items;
   diagnostics =
     structureDiagnostics
+    ++ unix.errors
+    ++ lib.optionals (unix.errors == []) unix.mappingErrors
+    ++ lib.optional (unix.errors == [] && unix.mappingErrors == [] && lib.any (name: (builtins.isString (group name) && builtins.hasAttr (group name) unix.groups) || builtins.elem (builtins.fromJSON (gid name)) unix.gids) dedicated) (error "socketGroups" "account collides with a socket group")
     ++ lib.optional (!lib.hasSuffix "-linux" system) (error "system" "NixOS requires Linux")
     ++ lib.optional (duplicate (map unit names)) (error "unitNames" "unit names must be unique")
     ++ lib.optional (lib.any conflicts dedicated || (!allowSharedUsers && lib.count defaultUser names > 1)) (error "process.user" "conflicting accounts or implicit user sharing")
@@ -125,6 +131,7 @@
     else "${src}:${dst}";
   service = name: let
     ir = members.${name};
+    sockets = unix.service unit name;
     inherit (ir) process resources initialization shutdown restart;
     claims =
       lib.mapAttrsToList (key: s: let
@@ -141,46 +148,49 @@
       })
       ir.storage;
     directories = persistent: map (s: s.directory) (builtins.filter (s: s.persistent == persistent) claims);
-  in {
-    wantedBy = ["multi-user.target"];
-    serviceConfig =
-      {
-        Type = "exec";
-        User = user name;
-        Group = group name;
-        ExecStart = command ([":${process.executable}"] ++ process.argv);
-        Environment = lib.mapAttrsToList (key: value: word "${key}=${value}") process.environment;
-        WorkingDirectory = process.workingDirectory;
-        ExecStartPre = map (s: command ([":${pkgs.coreutils}/bin/timeout" "--signal=KILL" "${toString s.timeoutSeconds}s" s.executable] ++ s.argv)) initialization.steps;
-        TimeoutStartSec = "${toString initialization.startupAllowanceSeconds}s";
-        StateDirectory = directories true;
-        RuntimeDirectory = directories false;
-        StateDirectoryMode = "0700";
-        RuntimeDirectoryMode = "0700";
-        BindPaths = map (s: bind s.path s.mountPoint) (builtins.filter (s: s.path != s.mountPoint) claims);
-        BindReadOnlyPaths = map (s: bind (source s) s.target) (builtins.attrValues ir.secrets);
-        KillMode = "control-group";
-        KillSignal = shutdown.stopSignal;
-        TimeoutStopSec =
-          if shutdown.stopGracePeriodSeconds == 0
-          then "1us"
-          else "${toString shutdown.stopGracePeriodSeconds}s";
-        Restart =
-          if restart.enabled && restart.maxRetries > 0
-          then "on-failure"
-          else "no";
-        RestartSec = "${toString restart.initialDelaySeconds}s";
-        CPUQuota = "${toString (builtins.div resources.cpuLimit 10)}.${toString (lib.mod resources.cpuLimit 10)}%";
-        CPUQuotaPeriodSec = "1s";
-        MemoryMax = toString resources.memoryLimit;
-      }
-      // lib.optionalAttrs (exclusions name != []) {RestartPreventExitStatus = lib.concatMapStringsSep " " toString (exclusions name);}
-      // lib.optionalAttrs (!ir.network.publicEgress) {
-        PrivateNetwork = true;
-        SystemCallArchitectures = "native";
-        RestrictAddressFamilies = "AF_UNIX";
-      };
-  };
+  in
+    sockets.ordering
+    // {
+      wantedBy = ["multi-user.target"];
+      serviceConfig =
+        sockets.settings
+        // {
+          Type = "exec";
+          User = user name;
+          Group = sockets.primaryGroup or (group name);
+          ExecStart = command ([":${process.executable}"] ++ process.argv ++ sockets.argv);
+          Environment = lib.mapAttrsToList (key: value: word "${key}=${value}") process.environment;
+          WorkingDirectory = process.workingDirectory;
+          ExecStartPre = map (s: command ([":${pkgs.coreutils}/bin/timeout" "--signal=KILL" "${toString s.timeoutSeconds}s" s.executable] ++ s.argv)) initialization.steps;
+          TimeoutStartSec = "${toString initialization.startupAllowanceSeconds}s";
+          StateDirectory = directories true;
+          RuntimeDirectory = directories false;
+          StateDirectoryMode = "0700";
+          RuntimeDirectoryMode = "0700";
+          BindPaths = map (s: bind s.path s.mountPoint) (builtins.filter (s: s.path != s.mountPoint) claims);
+          BindReadOnlyPaths = map (s: bind (source s) s.target) (builtins.attrValues ir.secrets);
+          KillMode = "control-group";
+          KillSignal = shutdown.stopSignal;
+          TimeoutStopSec =
+            if shutdown.stopGracePeriodSeconds == 0
+            then "1us"
+            else "${toString shutdown.stopGracePeriodSeconds}s";
+          Restart =
+            if restart.enabled && restart.maxRetries > 0
+            then "on-failure"
+            else "no";
+          RestartSec = "${toString restart.initialDelaySeconds}s";
+          CPUQuota = "${toString (builtins.div resources.cpuLimit 10)}.${toString (lib.mod resources.cpuLimit 10)}%";
+          CPUQuotaPeriodSec = "1s";
+          MemoryMax = toString resources.memoryLimit;
+        }
+        // lib.optionalAttrs (exclusions name != []) {RestartPreventExitStatus = lib.concatMapStringsSep " " toString (exclusions name);}
+        // lib.optionalAttrs (!ir.network.publicEgress) {
+          PrivateNetwork = true;
+          SystemCallArchitectures = "native";
+          RestrictAddressFamilies = "AF_UNIX";
+        };
+    };
   byName = key: keys: f:
     builtins.listToAttrs (map (name: {
         name = key name;
@@ -207,7 +217,8 @@ in {
         group = group name;
         uid = builtins.fromJSON (uid name);
       });
-      users.groups = byName group dedicated (name: {gid = builtins.fromJSON (gid name);});
+      systemd.tmpfiles.rules = unix.rules user;
+      users.groups = unix.groups // byName group dedicated (name: {gid = builtins.fromJSON (gid name);});
       systemd.services = byName unit names service;
     };
 }

@@ -23,7 +23,8 @@
   error = code: diagnostic "error" code "microvm-packaging";
   warning = diagnostic "warning";
   errors =
-    lib.optional (microvm == null)
+    (import ./unix-refusals.nix {inherit lib;} ir)
+    ++ lib.optional (microvm == null)
     (error "MissingMicrovmInput" "microvm" "the MicroVM.nix guest module is required")
     ++ lib.optional (ir.schemaVersion != 1 || ir.normalizationVersion != 1)
     (error "UnsupportedSchemaVersion" "schemaVersion" "the microVM renderer requires Billet IR and normalization v1")

@@ -76,6 +76,7 @@
   c.probes;
   mounts = map (s: s.mountPoint) (builtins.attrValues c.storage);
   fileSecrets = builtins.filter (s: s.mode == "file") (builtins.attrValues c.secrets);
+  flag = path: value: require path (value == null || builtins.match "--?[a-zA-Z0-9][a-zA-Z0-9_-]*" value != null) "expected an option flag";
   memoryScratch = map (s: s.sizeBytes) (builtins.filter (s: s.medium == "memory") (builtins.attrValues c.storage));
 in
   builtins.deepSeq [
@@ -129,6 +130,21 @@ in
         (require "network.ports.${name}.port" (p.port >= 1 && p.port <= 65535) "must be in 1..65535")
       ])
       c.network.ports)
+    (allMap (name: socket: let
+        field = "network.unixSockets.${name}";
+      in [
+        (require "network.unixSockets" (named name) "invalid endpoint name")
+        (require "${field}.path" (builtins.stringLength socket.path <= 107 && builtins.match "/run/billet-socket-[a-zA-Z0-9_-]+/[a-zA-Z0-9][a-zA-Z0-9_.-]*" socket.path != null) "expected /run/billet-socket-NAME/FILE within 107 bytes")
+        (map (key: flag "${field}.${key}" socket.${key}) ["pathArg" "clientUidArg" "clientGidArg"])
+      ])
+      c.network.unixSockets)
+    (allMap (name: link: [
+        (require "network.unixConnections" (named name) "invalid dependency name")
+        (require "network.unixConnections.${name}.server" (named link.server) "invalid server name")
+        (require "network.unixConnections.${name}.endpoint" (named link.endpoint) "invalid endpoint name")
+        (flag "network.unixConnections.${name}.pathArg" link.pathArg)
+      ])
+      c.network.unixConnections)
     (unique "network.ports.port" (map (p: p.port) (builtins.attrValues c.network.ports)))
     (map (p: map (key: require "network.privateConnections.${key}" (named p.${key}) "must be an identifier") ["sourceService" "destinationService" "destinationPort"]) c.network.privateConnections)
     (map (nonempty "network.egressRestrictions") c.network.egressRestrictions)

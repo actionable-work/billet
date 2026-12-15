@@ -117,4 +117,5 @@ Every member must use the same system as `pkgs`.
 | `microvm`         | A runner per guest, link settings, manifests, and a native NixOS host module. See [Nix microVM](runtimes/microvm.md#bundles).   |
 
 `validationCheck` rejects an empty bundle and identifies members with mismatched
-keys or systems.
+keys or systems. It also validates
+[Unix socket dependencies](runtimes/nixos.md#private-unix-sockets).

@@ -20,14 +20,16 @@
       ++ lib.optional (ir.system != system)
       (diagnostic "BundleMemberSystemMismatch" "services.${name}.system" "the member must match the selected package-set system"))
     members);
+  unix = import ./unix.nix {inherit lib members;};
+  validationErrors = structureDiagnostics ++ unix.errors;
   linkDiagnostics = import ./bundle-link-diagnostics.nix {inherit lib;} members;
   context = {inherit pkgs billets members system structureDiagnostics;};
   containerContext = context // {inherit linkDiagnostics;};
 in {
   inherit billets;
   validationCheck =
-    if structureDiagnostics != []
-    then throw ("billet: invalid bundle: " + lib.concatMapStringsSep "; " (item: "${item.field}: ${item.reason}") structureDiagnostics)
+    if validationErrors != []
+    then throw ("billet: invalid bundle: " + lib.concatMapStringsSep "; " (item: "${item.field}: ${item.reason}") validationErrors)
     else
       builtins.deepSeq members (
         pkgs.writeText "billet-bundle-validation" (

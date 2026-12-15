@@ -21,7 +21,8 @@
           builtins.stringLength part <= 10 && builtins.fromJSON part < 4294967295
       ) (lib.splitString ":" ir.process.user);
     diagnostics =
-      lib.optional (ir.schemaVersion != 1 || ir.normalizationVersion != 1)
+      (import ./unix-refusals.nix {inherit lib;} ir)
+      ++ lib.optional (ir.schemaVersion != 1 || ir.normalizationVersion != 1)
       (diagnostic "UnsupportedSchemaVersion" "schemaVersion" "OCI adapter requires Billet IR and normalization v1")
       ++ lib.optional (!(builtins.hasAttr ir.system architectures))
       (diagnostic "UnsupportedImageSystem" "systems" "OCI adapter supports x86_64-linux and aarch64-linux")
