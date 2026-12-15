@@ -40,6 +40,9 @@ jobs:
           for dir in tests examples/catalog-report; do
             (cd "$dir" && nix develop . --command bloomery sync --update)
           done
+      - name: Provide gh
+        # The self-hosted runner has git but not the GitHub CLI.
+        run: echo "$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#gh)/bin" >> "$GITHUB_PATH"
       - name: Open or update pull request
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
