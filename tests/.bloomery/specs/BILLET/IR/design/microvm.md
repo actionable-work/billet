@@ -84,7 +84,11 @@ matching `BILLET-IR-MICROVM` record. The standalone-file check builds and parses
 the exact JSON settings with the same application package.
 
 `tests/microvm-boot.test.nix` boots the packaged guest under QEMU software
-emulation. Each number below refers to a `BILLET-IR-MICROVM` record.
+emulation. Give boot and shutdown independent deadlines. Wait for the digest and
+multi-user target before requesting powerdown. Retry the virtual button only
+until shutdown begins, then require the stop marker and clean runner exit. Keep
+timestamped console data in build logs and emit a stable digest on success. Each
+number below refers to a `BILLET-IR-MICROVM` record.
 
 | Records | Witness                                                                                                                    |
 | ------- | -------------------------------------------------------------------------------------------------------------------------- |

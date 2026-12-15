@@ -93,7 +93,7 @@
       }
     }
   ],
-  "input_digest": "9acd1849778c6e37ee4baf260e40141aec063dd2d50cddba562cc927b03fdc50",
+  "input_digest": "b5f974d96421ba06e3ff56ecca227f08f7c49230b0b225391ac719dfcfc66e56",
   "policy": {
     "scoring": {
       "crateSlocLimit": 1500,
@@ -125,7 +125,7 @@
       "crateSize": 0.2,
       "duplication": 0.0,
       "nesting": 0.0,
-      "size": 0.63
+      "size": 0.62
     }
   }
 }
