@@ -1,0 +1,310 @@
+schema_version = 1
+group = "UNIX"
+
+[[requirements]]
+id = "BILLET-IR-UNIX-001"
+title = "Derive the unix-sockets capability (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#declaration"
+ears = { type = "event", trigger = "a socket is declared", system = "Billet", action = "derive the unix-sockets capability" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-002"
+title = "Omit empty socket maps from IR (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#declaration"
+ears = { type = "event", trigger = "no sockets are requested", system = "Billet", action = "omit empty socket maps from IR" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-003"
+title = "Reject the socket path (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#declaration"
+ears = { type = "event", trigger = "the endpoint path escapes its directory", system = "Billet", action = "reject the socket path" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-004"
+title = "Reject the overlong address (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#declaration"
+ears = { type = "event", trigger = "a pathname exceeds 107 bytes", system = "Billet", action = "reject the overlong address" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-005"
+title = "Reject the argument flag (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#declaration"
+ears = { type = "event", trigger = "a flag is malformed", system = "Billet", action = "reject the argument flag" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-006"
+title = "Reject the unresolved dependency (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "the server is absent", system = "Billet", action = "reject the unresolved dependency" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-007"
+title = "Reject the unknown endpoint (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "the endpoint is absent", system = "Billet", action = "reject the unknown endpoint" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-008"
+title = "Refuse ambiguous peer credentials (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "two clients select one endpoint", system = "Billet", action = "refuse ambiguous peer credentials" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-009"
+title = "Reject the self link (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "a client selects itself", system = "Billet", action = "reject the self link" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-010"
+title = "Reject the cycle (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "socket ordering is cyclic", system = "Billet", action = "reject the cycle" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-011"
+title = "Reject the directory collision (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "two endpoints share a directory", system = "Billet", action = "reject the directory collision" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-012"
+title = "Reject the shared identity (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "a participant uses the shared default", system = "Billet", action = "reject the shared identity" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-013"
+title = "Reject the shadowed endpoint (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "a secret overlaps a socket directory", system = "Billet", action = "reject the shadowed endpoint" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-014"
+title = "Append the client UID to server argv (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "the server requests peer identity", system = "Billet", action = "append the client UID to server argv" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-015"
+title = "Append the client GID to server argv (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "the server requests the primary group", system = "Billet", action = "append the client GID to server argv" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-016"
+title = "Append the endpoint path to client argv (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#resolution"
+ears = { type = "event", trigger = "a client requests the pathname", system = "Billet", action = "append the endpoint path to client argv" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-017"
+title = "Order the client after the selected server unit (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a dependency resolves", system = "Billet", action = "order the client after the selected server unit" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-018"
+title = "Require the selected server unit (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a dependency resolves with explicit requires strength", system = "Billet", action = "require the selected server unit" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-019"
+title = "Refuse the image with a named diagnostic (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "an OCI image requests a connection", system = "Billet", action = "refuse the image with a named diagnostic" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-020"
+title = "Refuse Compose by connection name (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "Compose receives a socket dependency", system = "Billet", action = "refuse Compose by connection name" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-021"
+title = "Refuse Kubernetes by connection name (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "Kubernetes receives a socket dependency", system = "Billet", action = "refuse Kubernetes by connection name" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-022"
+title = "Refuse microVM by connection name (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "microVM receives a socket dependency", system = "Billet", action = "refuse microVM by connection name" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-023"
+title = "Permit a socket exchange with matching peer credentials (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the host boots both services", system = "Billet", action = "permit a socket exchange with matching peer credentials" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-024"
+title = "Keep the server-only file unreadable to the client (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the client has socket access", system = "Billet", action = "keep the server-only file unreadable to the client" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-025"
+title = "Deny traversal of the endpoint directory (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "an unrelated user attempts access", system = "Billet", action = "deny traversal of the endpoint directory" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-026"
+title = "Want the selected server without requiring it (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a dependency resolves by default", system = "Billet", action = "want the selected server without requiring it" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-027"
+title = "Select it as server process group (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a socket group name is supplied", system = "Billet", action = "select it as server process group" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-028"
+title = "Allocate that gid (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a socket GID is supplied", system = "Billet", action = "allocate that GID" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-029"
+title = "Grant supplementary socket membership (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a client connects", system = "Billet", action = "grant supplementary socket membership" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-030"
+title = "Refuse the graph (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "one server has distinct endpoint clients", system = "Billet", action = "refuse the graph" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-031"
+title = "Refuse the mapping (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a socket GID conflicts with an account", system = "Billet", action = "refuse the mapping" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-032"
+title = "Refuse the name (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a socket group name conflicts with an account group", system = "Billet", action = "refuse the name" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-033"
+title = "Pass the fixed effective socket gid (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a client also serves and its peer requests its GID", system = "Billet", action = "pass the fixed effective socket GID" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-034"
+title = "Refuse the mapping (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the requested effective client GID is dynamic", system = "Billet", action = "refuse the mapping" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-035"
+title = "Set exactly mode 0710 (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the server directory exists", system = "Billet", action = "set exactly mode 0710" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-036"
+title = "Assign the selected server owner (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the server directory exists", system = "Billet", action = "assign the selected server owner" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-037"
+title = "Assign the socket group (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the server directory exists", system = "Billet", action = "assign the socket group" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-038"
+title = "Give the socket the selected group (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the server binds a socket", system = "Billet", action = "give the socket the selected group" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-039"
+title = "Enable the fixture to reject that peer (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a peer presents the wrong UID with socket access", system = "Billet", action = "enable the fixture to reject that peer" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-040"
+title = "Deny socket access (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "an unrelated user attempts a connection", system = "Billet", action = "deny socket access" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-041"
+title = "Prevent reading the server secret (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the client opens the server bind target", system = "Billet", action = "prevent reading the server secret" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-042"
+title = "Preserve the client invocation (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "the wanted server restarts", system = "Billet", action = "preserve the client invocation" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-043"
+title = "Require a fixed socket group GID (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a socket server lacks an explicit socket group GID", system = "Billet", action = "reject rendering with a socket group GID diagnostic" }
+
+[[requirements]]
+id = "BILLET-IR-UNIX-044"
+title = "Reject reserved socket group names (BI002, BI004, BI011)"
+manual = false
+design = "design/unix.md#host"
+ears = { type = "event", trigger = "a socket group uses a reserved host group name", system = "Billet", action = "reject rendering with a socket group name diagnostic" }

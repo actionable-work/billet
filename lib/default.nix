@@ -64,6 +64,7 @@
       ++ lib.optional (builtins.any (p: p != null) (builtins.attrValues c.probes)) "probes"
       ++ lib.optional (c.secrets != {}) "runtime-secrets"
       ++ lib.optional (c.network.ports != {}) "network-ports"
+      ++ lib.optional (c.network.unixSockets != {} || c.network.unixConnections != {}) "unix-sockets"
       ++ lib.optional (c.network.privateConnections != []) "directional-private-network-policy"
       ++ lib.optional (!c.network.publicEgress || c.network.egressRestrictions != []) "egress-policy"
       ++ lib.optional (hasBandwidthBound "minBitsPerSecond") "network-bandwidth-reservations"
@@ -84,7 +85,9 @@
       inherit probes;
       restart = c.restart // {triggers = sorted c.restart.triggers;};
       network =
-        (removeAttrs c.network ["bandwidth"])
+        (removeAttrs c.network ["bandwidth" "unixSockets" "unixConnections"])
+        // lib.optionalAttrs (c.network.unixSockets != {}) {inherit (c.network) unixSockets;}
+        // lib.optionalAttrs (c.network.unixConnections != {}) {inherit (c.network) unixConnections;}
         // {
           egressRestrictions = sorted c.network.egressRestrictions;
           privateConnections = lib.sort (a: b: builtins.toJSON a < builtins.toJSON b) (lib.unique c.network.privateConnections);

@@ -139,6 +139,17 @@
         protocol = enum ["tcp" "http" "grpc"] "tcp";
         exposure = enum ["private" "public"] "private";
       });
+      unixSockets = attrs (record {
+        path = str;
+        pathArg = nullable str;
+        clientUidArg = nullable str;
+        clientGidArg = nullable str;
+      });
+      unixConnections = attrs (record {
+        server = str;
+        endpoint = str;
+        pathArg = nullable str;
+      });
       privateConnections = list (record {
         sourceService = str;
         destinationService = str;

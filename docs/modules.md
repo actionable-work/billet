@@ -141,6 +141,10 @@ Steps the definition requests before the primary process on every start.
 | `egressRestrictions` | `[]`    | Egress restrictions.                                                                                       |
 | `bandwidth`          | `{}`    | Optional per-replica network bandwidth reservations and limits.                                            |
 
+The optional `network.unixSockets` and `network.unixConnections` maps declare
+[private Unix socket links](runtimes/nixos.md#private-unix-sockets). They add
+the `unix-sockets` capability only when populated.
+
 The `ingress` and `egress` records under `network.bandwidth` each accept
 `minBitsPerSecond` and `maxBitsPerSecond`. Each field defaults to `null` and
 accepts a positive integer in decimal bits per second. A minimum must be at most

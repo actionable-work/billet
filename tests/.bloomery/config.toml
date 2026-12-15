@@ -176,6 +176,11 @@ maxRequirements = 36
 path = "oci.test.nix"
 reason = "This file exports separate preflight, OCI export, layer budget validation, and layer grouping checks. The OCI design identifies the layer assertions; the preflight check separately asserts error severity for each bundle structure diagnostic in every bundle report and for the image user diagnostic in each image, Compose and Kubernetes report."
 
+[checks.specifications.testExceptions.unix]
+maxRequirements = 44
+path = "unix.test.nix"
+reason = "The Unix design maps 001–022 to declaration, graph, renderer and refusal assertions and 023–025 to live VM checks of peer identity and access. Records 026–034 inspect dependency and group resolution. The VM checks ownership, peer refusal, file isolation and restart independence for 035–042. Assertions for 043–044 check refusal and field diagnostics for missing GIDs and reserved names."
+
 [checks.unusedDependencies]
 enable = true
 
