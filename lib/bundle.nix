@@ -34,6 +34,7 @@ in {
           builtins.unsafeDiscardStringContext (builtins.toJSON (lib.mapAttrs (_: billet: billet.manifestDigest) billets)) + "\n"
         )
       );
+  nixos = import ./nixos.nix {inherit pkgs system members structureDiagnostics;};
   dockerCompose = import ./compose-bundle.nix containerContext;
   kubernetes = import ./kubernetes-bundle.nix containerContext;
   microvm = import ./microvm-bundle.nix (context

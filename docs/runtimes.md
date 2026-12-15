@@ -10,6 +10,7 @@ artifact, not rewriting the service.
 | Docker                                 | OCI image, OCI layout, Docker archive            | Supported   | [Docker](runtimes/docker.md)                 |
 | Docker Compose                         | `compose.yaml` bundle with images and manifests  | Supported   | [Docker Compose](runtimes/docker-compose.md) |
 | Kubernetes                             | `kubernetes.json` bundle with image and manifest | Supported   | [Kubernetes](runtimes/kubernetes.md)         |
+| NixOS                                  | Importable host module                           | Supported   | [NixOS](runtimes/nixos.md)                   |
 | Nix microVM                            | QEMU guest runner, settings, and manifest        | Supported   | [Nix microVM](runtimes/microvm.md)           |
 | [Hammerworks](https://hammerworks.dev) | Native manifest                                  | Coming soon |                                              |
 

@@ -166,6 +166,11 @@ maxRequirements = 45
 path = "microvm.test.nix"
 reason = "Each requirement has a keyed configuration assertion or a standalone file comparison that builds with an unrealizable package."
 
+[checks.specifications.testExceptions.nixos]
+maxRequirements = 46
+path = "nixos.test.nix"
+reason = "The NixOS design maps 001–021 to configuration and refusal assertions, 022–031 to boot and marker checks, and 032 to the failing unit restart count. Records 033–042 inspect accounts, sharing and restart policy. The second unit probes secret isolation for 043. For 044–046 the VM checks mode, UID and GID on the backing directory and the service checks them at the mount point."
+
 [checks.specifications.testExceptions.oci_fixtures]
 maxRequirements = 36
 path = "oci.test.nix"

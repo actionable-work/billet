@@ -81,6 +81,7 @@ Each runtime's artifacts are described in its guide.
 | `ociImage`, `ociLayout`, `dockerImage`                                      | [Docker](runtimes/docker.md)                 |
 | `dockerCompose` (`capabilityReport`, `configuration`, `file`, `bundle`)     | [Docker Compose](runtimes/docker-compose.md) |
 | `kubernetes` (`capabilityReport`, `configuration`, `file`, `bundle`)        | [Kubernetes](runtimes/kubernetes.md)         |
+| `nixos` (function returning `module` and `capabilityReport`)                | [NixOS](runtimes/nixos.md)                   |
 | `microvm` (`capabilityReport`, `configuration`, `file`, `runner`, `bundle`) | [Nix microVM](runtimes/microvm.md)           |
 
 ## `mkBilletBundle`
@@ -112,6 +113,7 @@ Every member must use the same system as `pkgs`.
 | `validationCheck` | Validates every member and the bundle structure, then writes each member's manifest digest.                                     |
 | `dockerCompose`   | One Compose project with a service per member. See [Docker Compose](runtimes/docker-compose.md#bundles).                        |
 | `kubernetes`      | One Kubernetes List with each member's native resources, image, and manifest. See [Kubernetes](runtimes/kubernetes.md#bundles). |
+| `nixos`           | One [NixOS module](runtimes/nixos.md) for all members, with a capability report.                                                |
 | `microvm`         | A runner per guest, link settings, manifests, and a native NixOS host module. See [Nix microVM](runtimes/microvm.md#bundles).   |
 
 `validationCheck` rejects an empty bundle and identifies members with mismatched

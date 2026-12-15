@@ -33,6 +33,12 @@ Kubernetes uses `external` as a same-namespace Secret name and key, for example
 `database/password`. See
 [Kubernetes secret delivery](runtimes/kubernetes.md#provide-secrets).
 
+The NixOS host target maps each `external` reference to an absolute host path
+through `secretSources`, for example
+`"agenix:database" = "/run/agenix/database"`, and bind-mounts that regular file
+read-only at `target`. The host delivers the file before the unit starts; only
+required `file` secrets are supported. See [NixOS host](runtimes/nixos.md).
+
 For a direct `docker run`, supply the file or environment value yourself.
 [Run the Docker container](runtimes/docker.md#run-the-container)
 
