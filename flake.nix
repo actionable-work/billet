@@ -34,6 +34,11 @@
       inherit nix2container microvm;
     };
     formatter = eachSystem (system: treefmt.${system}.config.build.wrapper);
+    devShells = eachSystem (system: {
+      default = nixpkgs.legacyPackages.${system}.mkShell {
+        packages = [treefmt.${system}.config.build.wrapper];
+      };
+    });
     checks = eachSystem (system: {
       formatting = treefmt.${system}.config.build.check self;
     });
