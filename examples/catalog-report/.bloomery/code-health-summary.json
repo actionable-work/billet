@@ -15,7 +15,7 @@
       }
     }
   ],
-  "input_digest": "b20432f70ad6e4ff6d4a176f158cc6dd68a3a8b2c9ac42703980303957df4cda",
+  "input_digest": "6a9d278973f1a17c8ec2f837473e384639dde4e525e4f69e8ef832d57cb3bbe1",
   "policy": {
     "scoring": {
       "crateSlocLimit": 1500,
