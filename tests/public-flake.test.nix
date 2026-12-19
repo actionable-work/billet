@@ -19,7 +19,9 @@
 in {
   "billet:public-flake" = assert builtins.attrNames publicFlake.inputs == publicInputs;
   assert builtins.attrNames lock.nodes.${lock.root}.inputs == publicInputs;
-  assert builtins.attrNames publicOutputs == ["checks" "formatter" "lib"];
+  assert builtins.attrNames publicOutputs == ["checks" "devShells" "formatter" "lib"];
+  assert lib.attrNames publicOutputs.devShells == publicSystems;
+  assert lib.all (system: builtins.attrNames publicOutputs.devShells.${system} == ["default"]) publicSystems;
   assert lib.all (name: builtins.isFunction publicOutputs.lib.${name}) ["mkBillet" "mkBilletBundle"];
   assert lib.isDerivation qualificationChecks."billet:compose-preflight";
   assert lib.isDerivation qualificationChecks."billet:closure-acceptance";

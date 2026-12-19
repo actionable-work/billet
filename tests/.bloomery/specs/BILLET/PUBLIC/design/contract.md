@@ -1,8 +1,10 @@
 # Public build boundary
 
-Billet's public root exports the Nix library and the repository formatter. It
-pins nixpkgs, nix2container, MicroVM.nix, and treefmt-nix directly. Test and
-example subflakes have their own entry points and locks.
+Billet's public root exports the Nix library, the repository formatter, the
+formatting check, and a default development shell carrying the repository
+formatter for `nix develop` and direnv environments. It pins nixpkgs,
+nix2container, MicroVM.nix, and treefmt-nix directly. Test and example subflakes
+have their own entry points and locks.
 
 ## Qualification
 

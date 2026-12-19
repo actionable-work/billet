@@ -48,10 +48,10 @@ ears = { type = "event", trigger = "the catalog example flake is evaluated", sys
 
 [[requirements]]
 id = "BILLET-PUBLIC-BUILD-007"
-title = "Expose only the library and formatting from the public root (BI009)"
+title = "Expose only the library, formatter, formatting check, and dev shell from the public root (BI009)"
 manual = false
 design = "design/contract.md#public-library"
-ears = { type = "event", trigger = "the public root flake is consumed", system = "Billet", action = "export the Billet library, the repository formatter, and the formatting check as its only flake outputs" }
+ears = { type = "event", trigger = "the public root flake is consumed", system = "Billet", action = "export the Billet library, the repository formatter, the formatting check, and a default development shell for each listed system as its only flake outputs" }
 
 [[requirements]]
 id = "BILLET-PUBLIC-BUILD-008"
