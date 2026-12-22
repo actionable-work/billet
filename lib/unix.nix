@@ -18,23 +18,25 @@
     if sockets client == {}
     then builtins.elemAt (pair client) 1
     else gid client;
-  endpoints = lib.concatMap (server:
-    lib.mapAttrsToList (endpoint: socket: let
-      directory = builtins.dirOf socket.path;
-    in {
-      inherit server endpoint socket directory;
-      group = group server;
-      field = "services.${server}.network.unixSockets.${endpoint}";
-    }) (sockets server))
-  names;
-  links = lib.concatMap (client:
-    lib.mapAttrsToList (alias: link:
-      link
-      // {
-        inherit client;
-        field = "services.${client}.network.unixConnections.${alias}";
-      }) (connections client))
-  names;
+  endpoints =
+    lib.concatMap (server:
+      lib.mapAttrsToList (endpoint: socket: let
+        directory = builtins.dirOf socket.path;
+      in {
+        inherit server endpoint socket directory;
+        group = group server;
+        field = "services.${server}.network.unixSockets.${endpoint}";
+      }) (sockets server))
+    names;
+  links =
+    lib.concatMap (client:
+      lib.mapAttrsToList (alias: link:
+        link
+        // {
+          inherit client;
+          field = "services.${client}.network.unixConnections.${alias}";
+        }) (connections client))
+    names;
   clients = ep: builtins.filter (link: link.server == ep.server && link.endpoint == ep.endpoint) links;
   outgoing = name: builtins.filter (link: link.client == name) links;
   incoming = name: builtins.filter (ep: ep.server == name) endpoints;
@@ -91,14 +93,15 @@ in {
       capability = "unix-sockets";
     };
   inherit gids;
-  mappingErrors = lib.concatMap (server:
-    (
-      if builtins.elem (group server) reservedGroups
-      then fail true "socketGroups.${server}.name" "reserved host group name"
-      else fail (!safeName (group server) || lib.count (n: group n == group server) servers > 1) "socketGroups.${server}.name" "expected a unique safe group name"
-    )
-    ++ fail (!builtins.isInt (gid server) || !validId (toString (gid server)) || lib.count (x: x == gid server) gids > 1) "socketGroups.${server}.gid" "a unique dedicated numeric GID is required")
-  servers;
+  mappingErrors =
+    lib.concatMap (server:
+      (
+        if builtins.elem (group server) reservedGroups
+        then fail true "socketGroups.${server}.name" "reserved host group name"
+        else fail (!safeName (group server) || lib.count (n: group n == group server) servers > 1) "socketGroups.${server}.name" "expected a unique safe group name"
+      )
+      ++ fail (!builtins.isInt (gid server) || !validId (toString (gid server)) || lib.count (x: x == gid server) gids > 1) "socketGroups.${server}.gid" "a unique dedicated numeric GID is required")
+    servers;
   groups = builtins.listToAttrs (map (server: {
       name = group server;
       value = {gid = gid server;};

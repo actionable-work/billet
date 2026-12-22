@@ -51,29 +51,30 @@
     (require "${path}.package" (p.package == null || (p.package.system or null) == system) "package system must match selected system")
     (require "${path}.executable" (p.executable != "" && !lib.hasPrefix "/" p.executable && cleanParts p.executable) "must be a normalized package-relative executable")
   ];
-  probes = allMap (name: p:
-    if p == null
-    then []
-    else [
-      (positive "probes.${name}.intervalSeconds" p.intervalSeconds)
-      (positive "probes.${name}.timeoutSeconds" p.timeoutSeconds)
-      (positive "probes.${name}.failureThreshold" p.failureThreshold)
-      (require "probes.${name}.timeoutSeconds" (p.timeoutSeconds <= p.intervalSeconds) "must not exceed interval")
-      (require "probes.${name}.command" ((p.type == "exec") == (p.command != null)) "exec probes require a command; other probes forbid it")
-      (
-        if p.command != null
-        then command "probes.${name}.command" p.command
-        else []
-      )
-      (require "probes.${name}.port" (
-        if p.type == "exec"
-        then p.port == null
-        else p.port != null && builtins.hasAttr p.port c.network.ports
-      ) "must reference a declared port for network probes")
-      (require "probes.${name}.port" (p.port == null || !builtins.hasAttr p.port c.network.ports || p.type == "tcp" || c.network.ports.${p.port}.protocol == p.type) "probe protocol must match port intent")
-      (require "probes.${name}.path" (lib.hasPrefix "/" p.path) "must start with a slash")
-    ])
-  c.probes;
+  probes =
+    allMap (name: p:
+      if p == null
+      then []
+      else [
+        (positive "probes.${name}.intervalSeconds" p.intervalSeconds)
+        (positive "probes.${name}.timeoutSeconds" p.timeoutSeconds)
+        (positive "probes.${name}.failureThreshold" p.failureThreshold)
+        (require "probes.${name}.timeoutSeconds" (p.timeoutSeconds <= p.intervalSeconds) "must not exceed interval")
+        (require "probes.${name}.command" ((p.type == "exec") == (p.command != null)) "exec probes require a command; other probes forbid it")
+        (
+          if p.command != null
+          then command "probes.${name}.command" p.command
+          else []
+        )
+        (require "probes.${name}.port" (
+          if p.type == "exec"
+          then p.port == null
+          else p.port != null && builtins.hasAttr p.port c.network.ports
+        ) "must reference a declared port for network probes")
+        (require "probes.${name}.port" (p.port == null || !builtins.hasAttr p.port c.network.ports || p.type == "tcp" || c.network.ports.${p.port}.protocol == p.type) "probe protocol must match port intent")
+        (require "probes.${name}.path" (lib.hasPrefix "/" p.path) "must start with a slash")
+      ])
+    c.probes;
   mounts = map (s: s.mountPoint) (builtins.attrValues c.storage);
   fileSecrets = builtins.filter (s: s.mode == "file") (builtins.attrValues c.secrets);
   flag = path: value: require path (value == null || builtins.match "--?[a-zA-Z0-9][a-zA-Z0-9_-]*" value != null) "expected an option flag";
