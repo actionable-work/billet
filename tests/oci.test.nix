@@ -104,23 +104,24 @@
       ' "$2"
     }
   '';
-  acceptance = assert reports.trap.canRender == supported;
-  assert reports.full.requiredCapabilities == sample.ir.requiredCapabilities;
-  assert !(builtins.tryEval badUser.ociImage).success;
-  assert !(builtins.tryEval badUser.dockerCompose.configuration).success;
-  assert !supported || !builtins.hasContext (builtins.toJSON trapped.dockerCompose.configuration);
-  assert builtins.attrNames grouped == builtins.attrNames sample.dockerCompose;
-  assert grouped.capabilityReport.canRender == supported;
-  assert grouped.capabilityReport.requiredCapabilities == sample.ir.requiredCapabilities;
-  assert !supported || !builtins.hasContext (builtins.toJSON grouped.configuration);
-  assert rejectsBundle {} "EmptyBilletBundle" "billets";
-  assert rejectsBundle {wrong = sample;} "BundleMemberNameMismatch" "services.wrong.identity.name";
-  assert rejectsBundle {hello = foreign;} "BundleMemberSystemMismatch" "services.hello.system";
-  assert structureError {} "EmptyBilletBundle";
-  assert structureError {wrong = sample;} "BundleMemberNameMismatch";
-  assert structureError {hello = foreign;} "BundleMemberSystemMismatch";
-  assert imageError "UnsupportedImageUser";
-  assert rejectsBundle {${badUser.ir.identity.name} = badUser;} "UnsupportedImageUser" "services.${badUser.ir.identity.name}.process.user"; true;
+  acceptance =
+    assert reports.trap.canRender == supported;
+    assert reports.full.requiredCapabilities == sample.ir.requiredCapabilities;
+    assert !(builtins.tryEval badUser.ociImage).success;
+    assert !(builtins.tryEval badUser.dockerCompose.configuration).success;
+    assert !supported || !builtins.hasContext (builtins.toJSON trapped.dockerCompose.configuration);
+    assert builtins.attrNames grouped == builtins.attrNames sample.dockerCompose;
+    assert grouped.capabilityReport.canRender == supported;
+    assert grouped.capabilityReport.requiredCapabilities == sample.ir.requiredCapabilities;
+    assert !supported || !builtins.hasContext (builtins.toJSON grouped.configuration);
+    assert rejectsBundle {} "EmptyBilletBundle" "billets";
+    assert rejectsBundle {wrong = sample;} "BundleMemberNameMismatch" "services.wrong.identity.name";
+    assert rejectsBundle {hello = foreign;} "BundleMemberSystemMismatch" "services.hello.system";
+    assert structureError {} "EmptyBilletBundle";
+    assert structureError {wrong = sample;} "BundleMemberNameMismatch";
+    assert structureError {hello = foreign;} "BundleMemberSystemMismatch";
+    assert imageError "UnsupportedImageUser";
+    assert rejectsBundle {${badUser.ir.identity.name} = badUser;} "UnsupportedImageUser" "services.${badUser.ir.identity.name}.process.user"; true;
 in
   {
     "billet:compose-preflight" = assert acceptance;
@@ -187,24 +188,25 @@ in
         touch "$out"
       '';
 
-    "billet:oci-custom-layer-budget" = assert (withLayerBudget 124).ociImage.imageRefUnsafe == sample.ociImage.imageRefUnsafe;
-    assert oneRuntimeLayer.ociImage.imageRefUnsafe != twoRuntimeLayers.ociImage.imageRefUnsafe;
-    assert twoRuntimeLayers.ociImage.imageRefUnsafe != sample.ociImage.imageRefUnsafe;
-    assert oneRuntimeLayer.canonicalJSON == sample.canonicalJSON;
-    assert twoRuntimeLayers.canonicalJSON == sample.canonicalJSON;
-    assert legacyLayerBudget.ociImage.drvPath == oneRuntimeLayer.ociImage.drvPath;
-    assert legacyLayerBudget.ociImage.imageRefUnsafe == oneRuntimeLayer.ociImage.imageRefUnsafe;
-    assert overriddenLayerBudget.ociImage.drvPath == twoRuntimeLayers.ociImage.drvPath;
-      pkgs.runCommand "billet-oci-custom-layer-budget" {
-        passthru.bloomery = ["BILLET-CLOSURE-OCI-016" "BILLET-CLOSURE-OCI-019" "BILLET-CLOSURE-OCI-020" "BILLET-CLOSURE-OCI-021" "BILLET-CLOSURE-OCI-022"];
-        nativeBuildInputs = [pkgs.jq];
-        single = oneRuntimeLayer.ociImage;
-        pair = twoRuntimeLayers.ociImage;
-        descriptor = sample.closureDescriptor;
-      } ''
-        ${checkLayerLimit}
-        check_layer_limit 1 "$single"
-        check_layer_limit 2 "$pair"
-        touch "$out"
-      '';
+    "billet:oci-custom-layer-budget" =
+      assert (withLayerBudget 124).ociImage.imageRefUnsafe == sample.ociImage.imageRefUnsafe;
+      assert oneRuntimeLayer.ociImage.imageRefUnsafe != twoRuntimeLayers.ociImage.imageRefUnsafe;
+      assert twoRuntimeLayers.ociImage.imageRefUnsafe != sample.ociImage.imageRefUnsafe;
+      assert oneRuntimeLayer.canonicalJSON == sample.canonicalJSON;
+      assert twoRuntimeLayers.canonicalJSON == sample.canonicalJSON;
+      assert legacyLayerBudget.ociImage.drvPath == oneRuntimeLayer.ociImage.drvPath;
+      assert legacyLayerBudget.ociImage.imageRefUnsafe == oneRuntimeLayer.ociImage.imageRefUnsafe;
+      assert overriddenLayerBudget.ociImage.drvPath == twoRuntimeLayers.ociImage.drvPath;
+        pkgs.runCommand "billet-oci-custom-layer-budget" {
+          passthru.bloomery = ["BILLET-CLOSURE-OCI-016" "BILLET-CLOSURE-OCI-019" "BILLET-CLOSURE-OCI-020" "BILLET-CLOSURE-OCI-021" "BILLET-CLOSURE-OCI-022"];
+          nativeBuildInputs = [pkgs.jq];
+          single = oneRuntimeLayer.ociImage;
+          pair = twoRuntimeLayers.ociImage;
+          descriptor = sample.closureDescriptor;
+        } ''
+          ${checkLayerLimit}
+          check_layer_limit 1 "$single"
+          check_layer_limit 2 "$pair"
+          touch "$out"
+        '';
   }

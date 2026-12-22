@@ -26,13 +26,14 @@
     spec = {
       inherit type;
       selector = labels;
-      ports = map (p:
-        policyPort p.port
-        // {
-          inherit (p) name;
-          targetPort = p.name;
-        })
-      selectedPorts;
+      ports =
+        map (p:
+          policyPort p.port
+          // {
+            inherit (p) name;
+            targetPort = p.name;
+          })
+        selectedPorts;
     };
   };
   services =
@@ -95,7 +96,7 @@ in {
     ++ lib.optional (network.egressRestrictions != [])
     (warning "KubernetesEgressRestrictions" "egress-policy" "network.egressRestrictions" "opaque restrictions have no native network policy mapping")
     ++ lib.concatLists (lib.imap0 (index: link:
-      lib.optional (incoming link && !validLocalPort link)
-      (warning "KubernetesPrivateConnectionPort" "directional-private-network-policy" "network.privateConnections.${toString index}.destinationPort" "the local destination port must exist and match the declared protocol"))
-    network.privateConnections);
+        lib.optional (incoming link && !validLocalPort link)
+        (warning "KubernetesPrivateConnectionPort" "directional-private-network-policy" "network.privateConnections.${toString index}.destinationPort" "the local destination port must exist and match the declared protocol"))
+      network.privateConnections);
 }

@@ -80,16 +80,16 @@
       ++ fail (!duration restart.initialDelaySeconds) "restart.initialDelaySeconds" "exceeds systemd range"
       ++ lib.concatMap (s: fail (!validCommand s) "initialization.steps.${s.id}.executable" "unsupported systemd path") initialization.steps
       ++ lib.concatLists (lib.mapAttrsToList (key: s:
-        fail (s.mode != "file" || !s.required) "secrets.${key}.mode" "only required regular files are supported"
-        ++ fail (!safePath (source s) || builtins.hasContext (source s) || lib.hasPrefix "/nix/store/" (source s)) "secrets.${key}.external" "supply an absolute runtime file string in secretSources"
-        ++ fail (!safePath s.target) "secrets.${key}.target" "unsupported systemd path")
-      ir.secrets)
+          fail (s.mode != "file" || !s.required) "secrets.${key}.mode" "only required regular files are supported"
+          ++ fail (!safePath (source s) || builtins.hasContext (source s) || lib.hasPrefix "/nix/store/" (source s)) "secrets.${key}.external" "supply an absolute runtime file string in secretSources"
+          ++ fail (!safePath s.target) "secrets.${key}.target" "unsupported systemd path")
+        ir.secrets)
       ++ lib.concatLists (lib.mapAttrsToList (key: s:
-        fail (!safePath s.mountPoint || builtins.stringLength key > 200) "storage.${key}.mountPoint" "unsupported directory"
-        ++ fail (s.lifecycle == "ephemeral" && s.medium != "memory") "storage.${key}.medium" "ephemeral disk is unsupported"
-        ++ fail (s.accessMode != "readWriteOnce") "storage.${key}.accessMode" "only private writable claims are supported"
-        ++ policy "storage.${key}.sizeBytes" ++ policy "storage.${key}.driverClass")
-      ir.storage)
+          fail (!safePath s.mountPoint || builtins.stringLength key > 200) "storage.${key}.mountPoint" "unsupported directory"
+          ++ fail (s.lifecycle == "ephemeral" && s.medium != "memory") "storage.${key}.medium" "ephemeral disk is unsupported"
+          ++ fail (s.accessMode != "readWriteOnce") "storage.${key}.accessMode" "only private writable claims are supported"
+          ++ policy "storage.${key}.sizeBytes" ++ policy "storage.${key}.driverClass")
+        ir.storage)
       ++ policy "resources.cpuRequest"
       ++ policy "resources.memoryRequest"
       ++ policy "rollout"

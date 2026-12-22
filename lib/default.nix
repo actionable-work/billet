@@ -40,18 +40,19 @@
       executable = "${p.package}/${p.executable}";
       inherit (p) argv;
     };
-    probes = lib.mapAttrs (_: p:
-      if p == null
-      then null
-      else
-        p
-        // {
-          command =
-            if p.command == null
-            then null
-            else command p.command;
-        })
-    c.probes;
+    probes =
+      lib.mapAttrs (_: p:
+        if p == null
+        then null
+        else
+          p
+          // {
+            command =
+              if p.command == null
+              then null
+              else command p.command;
+          })
+      c.probes;
     bandwidth = lib.filterAttrs (_: rates: rates != {}) (
       lib.mapAttrs (_: lib.filterAttrs (_: rate: rate != null)) c.network.bandwidth
     );
@@ -114,11 +115,11 @@
       })
       c.initialization.steps
       ++ lib.concatLists (lib.mapAttrsToList (name: p:
-        lib.optional (p != null && p.command != null) {
-          command = p.command;
-          field = "probes.${name}.command.executable";
-        })
-      c.probes);
+          lib.optional (p != null && p.command != null) {
+            command = p.command;
+            field = "probes.${name}.command.executable";
+          })
+        c.probes);
     # The immutable manifest retains store references in configuration strings.
     runtimeRoots = sorted (map (p: toString p.command.package) primaryCommands ++ [(toString manifest)]);
     closureDescriptor = import ./closure.nix {

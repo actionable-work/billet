@@ -150,106 +150,107 @@
   bad = extra: !(builtins.tryEval (serve {network.unixSockets.key = extra;}).ir).success;
   named = report: !report.canRender && lib.any (d: d.severity == "error" && lib.hasSuffix "network.unixConnections.sign" d.field) report.diagnostics;
 in {
-  "billet:unix" = assert builtins.elem "unix-sockets" server.ir.requiredCapabilities;
-  assert let plain = (make "plain" "43005:43006" [] {}).ir.network; in !(plain ? unixSockets || plain ? unixConnections);
-  assert bad {path = "/run/billet-socket-a/../b";};
-  assert bad {path = "/run/billet-socket-a/${lib.concatStrings (lib.replicate 100 "x")}";};
-  assert bad {clientUidArg = "invalid";};
-  assert reject {inherit client;};
-  assert reject {
-    inherit server;
-    client = connect {network.unixConnections.sign.endpoint = "other";};
-  };
-  assert reject {
-    inherit server client;
-    second = make "second" "43005:43006" [] clientSpec;
-  };
-  assert reject {server = serve clientSpec;};
-  assert reject {
-    server = serve {
-      network.unixConnections.back = {
-        server = "client";
-        endpoint = "back";
-      };
+  "billet:unix" =
+    assert builtins.elem "unix-sockets" server.ir.requiredCapabilities;
+    assert let plain = (make "plain" "43005:43006" [] {}).ir.network; in !(plain ? unixSockets || plain ? unixConnections);
+    assert bad {path = "/run/billet-socket-a/../b";};
+    assert bad {path = "/run/billet-socket-a/${lib.concatStrings (lib.replicate 100 "x")}";};
+    assert bad {clientUidArg = "invalid";};
+    assert reject {inherit client;};
+    assert reject {
+      inherit server;
+      client = connect {network.unixConnections.sign.endpoint = "other";};
     };
-    client = connect {network.unixSockets.back.path = "/run/billet-socket-back/key";};
-  };
-  assert reject {
-    server = serve {network.unixSockets.second.path = "/run/billet-socket-example/other";};
-    client = connect {network.unixConnections.other = link // {endpoint = "second";};};
-  };
-  assert reject {
-    inherit server;
-    client = connect {process.user = "65534:65534";};
-  };
-  assert reject {
-    inherit client;
-    server = serve {secrets.key.target = path;};
-  };
-  assert lib.hasSuffix ''"--listen" "${path}" "--uid" "43003" "--gid" "43004"'' units.signer.serviceConfig.ExecStart;
-  assert lib.hasSuffix ''"--connect" "${path}"'' units.web.serviceConfig.ExecStart;
-  assert units.web.after == ["signer.service"] && units.web.wants == ["signer.service"] && !(units.web ? requires);
-  assert strict.web.requires == ["signer.service"] && strict.web.after == ["signer.service"];
-  assert units.signer.serviceConfig.Group == "hw-signer-clients" && host.module.users.groups.hw-signer-clients.gid == 43007;
-  assert units.web.serviceConfig.SupplementaryGroups == ["hw-signer-clients"];
-  assert !(pair.nixos (lib.recursiveUpdate options {socketGroups.server.gid = 43002;})).capabilityReport.canRender;
-  assert !(pair.nixos (lib.recursiveUpdate options {socketGroups.server.name = "hammerworks";})).capabilityReport.canRender;
-  assert rejectsGroup {} "gid";
-  assert rejectsGroup {server.name = "hw-signer-clients";} "gid";
-  assert lib.all (name:
-    rejectsGroup {
-      server = {
-        inherit name;
-        gid = 43007;
+    assert reject {
+      inherit server client;
+      second = make "second" "43005:43006" [] clientSpec;
+    };
+    assert reject {server = serve clientSpec;};
+    assert reject {
+      server = serve {
+        network.unixConnections.back = {
+          server = "client";
+          endpoint = "back";
+        };
       };
-    } "name") ["root" "wheel" "users" "nobody" "nogroup" "adm" "systemd-journal" "docker" "kvm" "input" "disk"];
-  assert !(chain.nixos options).capabilityReport.canRender;
-  assert lib.hasSuffix ''"--gid" "43008"'' (chain.nixos (lib.recursiveUpdate options {socketGroups.client.gid = 43008;})).module.systemd.services.signer.serviceConfig.ExecStart;
-  assert reject {
-    inherit client;
-    server = serve {network.unixSockets.second.path = "/run/billet-socket-other/key";};
-    second = make "second" "43005:43006" [] {network.unixConnections.other = link // {endpoint = "second";};};
-  };
-  assert !client.dockerCompose.capabilityReport.image.supported && !(builtins.tryEval client.ociImage).success;
-  assert lib.any (d: d.field == "network.unixConnections.sign") client.dockerCompose.capabilityReport.image.diagnostics;
-  assert lib.all (target: named pair.${target}.capabilityReport && !(builtins.tryEval pair.${target}.configuration).success) ["dockerCompose" "kubernetes" "microvm"];
-    pkgs.runCommand "billet-unix" {
-      passthru.bloomery = [
-        "BILLET-IR-UNIX-001"
-        "BILLET-IR-UNIX-002"
-        "BILLET-IR-UNIX-003"
-        "BILLET-IR-UNIX-004"
-        "BILLET-IR-UNIX-005"
-        "BILLET-IR-UNIX-006"
-        "BILLET-IR-UNIX-007"
-        "BILLET-IR-UNIX-008"
-        "BILLET-IR-UNIX-009"
-        "BILLET-IR-UNIX-010"
-        "BILLET-IR-UNIX-011"
-        "BILLET-IR-UNIX-012"
-        "BILLET-IR-UNIX-013"
-        "BILLET-IR-UNIX-014"
-        "BILLET-IR-UNIX-015"
-        "BILLET-IR-UNIX-016"
-        "BILLET-IR-UNIX-017"
-        "BILLET-IR-UNIX-018"
-        "BILLET-IR-UNIX-019"
-        "BILLET-IR-UNIX-020"
-        "BILLET-IR-UNIX-021"
-        "BILLET-IR-UNIX-022"
-        "BILLET-IR-UNIX-026"
-        "BILLET-IR-UNIX-027"
-        "BILLET-IR-UNIX-028"
-        "BILLET-IR-UNIX-029"
-        "BILLET-IR-UNIX-030"
-        "BILLET-IR-UNIX-031"
-        "BILLET-IR-UNIX-032"
-        "BILLET-IR-UNIX-033"
-        "BILLET-IR-UNIX-034"
-        "BILLET-IR-UNIX-043"
-        "BILLET-IR-UNIX-044"
-      ];
-    } ''touch "$out"'';
+      client = connect {network.unixSockets.back.path = "/run/billet-socket-back/key";};
+    };
+    assert reject {
+      server = serve {network.unixSockets.second.path = "/run/billet-socket-example/other";};
+      client = connect {network.unixConnections.other = link // {endpoint = "second";};};
+    };
+    assert reject {
+      inherit server;
+      client = connect {process.user = "65534:65534";};
+    };
+    assert reject {
+      inherit client;
+      server = serve {secrets.key.target = path;};
+    };
+    assert lib.hasSuffix ''"--listen" "${path}" "--uid" "43003" "--gid" "43004"'' units.signer.serviceConfig.ExecStart;
+    assert lib.hasSuffix ''"--connect" "${path}"'' units.web.serviceConfig.ExecStart;
+    assert units.web.after == ["signer.service"] && units.web.wants == ["signer.service"] && !(units.web ? requires);
+    assert strict.web.requires == ["signer.service"] && strict.web.after == ["signer.service"];
+    assert units.signer.serviceConfig.Group == "hw-signer-clients" && host.module.users.groups.hw-signer-clients.gid == 43007;
+    assert units.web.serviceConfig.SupplementaryGroups == ["hw-signer-clients"];
+    assert !(pair.nixos (lib.recursiveUpdate options {socketGroups.server.gid = 43002;})).capabilityReport.canRender;
+    assert !(pair.nixos (lib.recursiveUpdate options {socketGroups.server.name = "hammerworks";})).capabilityReport.canRender;
+    assert rejectsGroup {} "gid";
+    assert rejectsGroup {server.name = "hw-signer-clients";} "gid";
+    assert lib.all (name:
+      rejectsGroup {
+        server = {
+          inherit name;
+          gid = 43007;
+        };
+      } "name") ["root" "wheel" "users" "nobody" "nogroup" "adm" "systemd-journal" "docker" "kvm" "input" "disk"];
+    assert !(chain.nixos options).capabilityReport.canRender;
+    assert lib.hasSuffix ''"--gid" "43008"'' (chain.nixos (lib.recursiveUpdate options {socketGroups.client.gid = 43008;})).module.systemd.services.signer.serviceConfig.ExecStart;
+    assert reject {
+      inherit client;
+      server = serve {network.unixSockets.second.path = "/run/billet-socket-other/key";};
+      second = make "second" "43005:43006" [] {network.unixConnections.other = link // {endpoint = "second";};};
+    };
+    assert !client.dockerCompose.capabilityReport.image.supported && !(builtins.tryEval client.ociImage).success;
+    assert lib.any (d: d.field == "network.unixConnections.sign") client.dockerCompose.capabilityReport.image.diagnostics;
+    assert lib.all (target: named pair.${target}.capabilityReport && !(builtins.tryEval pair.${target}.configuration).success) ["dockerCompose" "kubernetes" "microvm"];
+      pkgs.runCommand "billet-unix" {
+        passthru.bloomery = [
+          "BILLET-IR-UNIX-001"
+          "BILLET-IR-UNIX-002"
+          "BILLET-IR-UNIX-003"
+          "BILLET-IR-UNIX-004"
+          "BILLET-IR-UNIX-005"
+          "BILLET-IR-UNIX-006"
+          "BILLET-IR-UNIX-007"
+          "BILLET-IR-UNIX-008"
+          "BILLET-IR-UNIX-009"
+          "BILLET-IR-UNIX-010"
+          "BILLET-IR-UNIX-011"
+          "BILLET-IR-UNIX-012"
+          "BILLET-IR-UNIX-013"
+          "BILLET-IR-UNIX-014"
+          "BILLET-IR-UNIX-015"
+          "BILLET-IR-UNIX-016"
+          "BILLET-IR-UNIX-017"
+          "BILLET-IR-UNIX-018"
+          "BILLET-IR-UNIX-019"
+          "BILLET-IR-UNIX-020"
+          "BILLET-IR-UNIX-021"
+          "BILLET-IR-UNIX-022"
+          "BILLET-IR-UNIX-026"
+          "BILLET-IR-UNIX-027"
+          "BILLET-IR-UNIX-028"
+          "BILLET-IR-UNIX-029"
+          "BILLET-IR-UNIX-030"
+          "BILLET-IR-UNIX-031"
+          "BILLET-IR-UNIX-032"
+          "BILLET-IR-UNIX-033"
+          "BILLET-IR-UNIX-034"
+          "BILLET-IR-UNIX-043"
+          "BILLET-IR-UNIX-044"
+        ];
+      } ''touch "$out"'';
   "billet:unix-boot" = pkgs.testers.runNixOSTest {
     name = "billet-unix";
     passthru.bloomery = [

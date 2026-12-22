@@ -78,14 +78,15 @@
     "BILLET-IR-TARGETS-087"
   ];
 in {
-  "billet:cross-system-evaluation" = assert qualification.passthru.bloomery == map (key: "BILLET-IR-${key}") (builtins.attrNames assertions);
-  assert lib.foldlAttrs (ok: key: passed:
-    if passed
-    then ok
-    else throw "cross-system assertion ${key} failed")
-  true
-  assertions;
-    pkgs.runCommand "billet-cross-system-evaluation" qualification "touch $out";
+  "billet:cross-system-evaluation" =
+    assert qualification.passthru.bloomery == map (key: "BILLET-IR-${key}") (builtins.attrNames assertions);
+    assert lib.foldlAttrs (ok: key: passed:
+      if passed
+      then ok
+      else throw "cross-system assertion ${key} failed")
+    true
+    assertions;
+      pkgs.runCommand "billet-cross-system-evaluation" qualification "touch $out";
 
   "billet:cross-system-diagnostics" =
     pkgs.runCommand "billet-cross-system-diagnostics" {

@@ -25,8 +25,8 @@
     && builtins.stringLength name <= 63
     && builtins.match "[a-z]([-a-z0-9]*[a-z0-9])?" name != null;
   declarations = lib.concatLists (lib.mapAttrsToList (name: ir:
-    map (link: {inherit name link;}) ir.network.privateConnections)
-  members);
+      map (link: {inherit name link;}) ir.network.privateConnections)
+    members);
   links = lib.unique (map (declaration: declaration.link) declarations);
   inBundle = link: builtins.hasAttr link.sourceService members && builtins.hasAttr link.destinationService members;
   internalLinks = builtins.filter inBundle links;
@@ -83,8 +83,8 @@
       (warning "MicrovmBundleExternalLink" (field name) "a connection to an outside service requires consumer wiring"))
     declarations
     ++ lib.concatLists (lib.mapAttrsToList (name: report:
-      map (item: item // {field = "services.${name}.${item.field}";}) report.diagnostics)
-    services);
+        map (item: item // {field = "services.${name}.${item.field}";}) report.diagnostics)
+      services);
   reports = builtins.attrValues services;
   canRender = errors == [] && builtins.all (report: report.canRender) reports;
   requireRenderable = value:

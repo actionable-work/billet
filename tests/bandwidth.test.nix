@@ -111,87 +111,90 @@
   microvm = combined.microvm.capabilityReport;
   microvmBundle = combinedBundle.microvm.capabilityReport;
 in {
-  "billet:bandwidth-ir" = assert !(base.ir.network ? bandwidth);
-  assert unset.canonicalJSON == base.canonicalJSON && unset.manifestDigest == base.manifestDigest;
-  assert minimum.ir.network.bandwidth == {egress.minBitsPerSecond = 1;};
-  assert ingressMinimum.ir.network.bandwidth == {ingress.minBitsPerSecond = 2;};
-  assert maximum.ir.network.bandwidth == {ingress.maxBitsPerSecond = 1000;};
-  assert job.ir.network.bandwidth == {egress.maxBitsPerSecond = 120000000;};
-  assert (builtins.fromJSON (builtins.unsafeDiscardStringContext combined.canonicalJSON)).network.bandwidth == allRates;
-  assert has reservation minimum.ir.requiredCapabilities && !(has cap minimum.ir.requiredCapabilities);
-  assert has reservation ingressMinimum.ir.requiredCapabilities && !(has cap ingressMinimum.ir.requiredCapabilities);
-  assert has cap maximum.ir.requiredCapabilities && !(has reservation maximum.ir.requiredCapabilities);
-  assert has cap job.ir.requiredCapabilities && !(has reservation job.ir.requiredCapabilities);
-  assert has reservation combined.ir.requiredCapabilities && has cap combined.ir.requiredCapabilities;
-  assert (make optIn).canonicalJSON == base.canonicalJSON;
-    pkgs.runCommand "billet-bandwidth-ir" {
-      passthru.bloomery = [
-        "BILLET-IR-BANDWIDTH-001"
-        "BILLET-IR-BANDWIDTH-002"
-        "BILLET-IR-BANDWIDTH-003"
-        "BILLET-IR-BANDWIDTH-004"
-        "BILLET-IR-BANDWIDTH-005"
-        "BILLET-IR-BANDWIDTH-006"
-        "BILLET-IR-BANDWIDTH-036"
-        "BILLET-IR-BANDWIDTH-037"
-        "BILLET-IR-BANDWIDTH-039"
-      ];
-    } ''touch "$out"'';
+  "billet:bandwidth-ir" =
+    assert !(base.ir.network ? bandwidth);
+    assert unset.canonicalJSON == base.canonicalJSON && unset.manifestDigest == base.manifestDigest;
+    assert minimum.ir.network.bandwidth == {egress.minBitsPerSecond = 1;};
+    assert ingressMinimum.ir.network.bandwidth == {ingress.minBitsPerSecond = 2;};
+    assert maximum.ir.network.bandwidth == {ingress.maxBitsPerSecond = 1000;};
+    assert job.ir.network.bandwidth == {egress.maxBitsPerSecond = 120000000;};
+    assert (builtins.fromJSON (builtins.unsafeDiscardStringContext combined.canonicalJSON)).network.bandwidth == allRates;
+    assert has reservation minimum.ir.requiredCapabilities && !(has cap minimum.ir.requiredCapabilities);
+    assert has reservation ingressMinimum.ir.requiredCapabilities && !(has cap ingressMinimum.ir.requiredCapabilities);
+    assert has cap maximum.ir.requiredCapabilities && !(has reservation maximum.ir.requiredCapabilities);
+    assert has cap job.ir.requiredCapabilities && !(has reservation job.ir.requiredCapabilities);
+    assert has reservation combined.ir.requiredCapabilities && has cap combined.ir.requiredCapabilities;
+    assert (make optIn).canonicalJSON == base.canonicalJSON;
+      pkgs.runCommand "billet-bandwidth-ir" {
+        passthru.bloomery = [
+          "BILLET-IR-BANDWIDTH-001"
+          "BILLET-IR-BANDWIDTH-002"
+          "BILLET-IR-BANDWIDTH-003"
+          "BILLET-IR-BANDWIDTH-004"
+          "BILLET-IR-BANDWIDTH-005"
+          "BILLET-IR-BANDWIDTH-006"
+          "BILLET-IR-BANDWIDTH-036"
+          "BILLET-IR-BANDWIDTH-037"
+          "BILLET-IR-BANDWIDTH-039"
+        ];
+      } ''touch "$out"'';
 
-  "billet:bandwidth-kubernetes" = assert !rejectMin.canRender && !(builtins.tryEval mixedRequest.kubernetes.configuration).success;
-  assert rejectsReservation rejectMin "";
-  assert !maximum.kubernetes.capabilityReport.canRender;
-  assert diagnostic maximum.kubernetes.capabilityReport "error" "KubernetesBandwidthProfile" cap "kubernetes.bandwidthProfile" "set to pod-annotations";
-  assert !invalidRange.canRender;
-  assert builtins.all (direction: diagnostic invalidRange "error" "KubernetesBandwidthRange" cap "network.bandwidth.${direction}.maxBitsPerSecond" "must be in 1000..1000000000000000 bits per second") directions;
-  assert annotations."kubernetes.io/ingress-bandwidth" == "1000";
-  assert annotations."kubernetes.io/egress-bandwidth" == "1000000000000000";
-  assert jobAnnotations."kubernetes.io/egress-bandwidth" == "120000000";
-  assert has "Service" (lib.catAttrs "kind" renderedItems) && has "NetworkPolicy" (lib.catAttrs "kind" renderedItems);
-  assert podOnly "kubernetes.io/ingress-bandwidth" && podOnly "kubernetes.io/egress-bandwidth";
-  assert !(workloadJob.metadata.annotations ? "kubernetes.io/egress-bandwidth");
-  assert diagnostic report "warning" "KubernetesBandwidthCNI" cap "kubernetes.bandwidthProfile" "requires a cluster networking plugin configured for Pod bandwidth annotations";
-  assert report.canRender && has cap report.requiredCapabilities && has cap report.supportedCapabilities;
-  assert !(jobAnnotations ? "kubernetes.io/ingress-bandwidth");
-  assert !((workload "Deployment" ingressOnly).spec.template.metadata.annotations ? "kubernetes.io/egress-bandwidth");
-  assert !rejectBundle.canRender && !(builtins.tryEval reservedBundle.configuration).success;
-  assert rejectsReservation rejectBundle "services.hello.";
-    pkgs.runCommand "billet-bandwidth-kubernetes" {
-      passthru.bloomery = [
-        "BILLET-IR-BANDWIDTH-010"
-        "BILLET-IR-BANDWIDTH-011"
-        "BILLET-IR-BANDWIDTH-012"
-        "BILLET-IR-BANDWIDTH-013"
-        "BILLET-IR-BANDWIDTH-014"
-        "BILLET-IR-BANDWIDTH-015"
-        "BILLET-IR-BANDWIDTH-016"
-        "BILLET-IR-BANDWIDTH-017"
-        "BILLET-IR-BANDWIDTH-018"
-        "BILLET-IR-BANDWIDTH-035"
-        "BILLET-IR-BANDWIDTH-038"
-      ];
-    } ''touch "$out"'';
+  "billet:bandwidth-kubernetes" =
+    assert !rejectMin.canRender && !(builtins.tryEval mixedRequest.kubernetes.configuration).success;
+    assert rejectsReservation rejectMin "";
+    assert !maximum.kubernetes.capabilityReport.canRender;
+    assert diagnostic maximum.kubernetes.capabilityReport "error" "KubernetesBandwidthProfile" cap "kubernetes.bandwidthProfile" "set to pod-annotations";
+    assert !invalidRange.canRender;
+    assert builtins.all (direction: diagnostic invalidRange "error" "KubernetesBandwidthRange" cap "network.bandwidth.${direction}.maxBitsPerSecond" "must be in 1000..1000000000000000 bits per second") directions;
+    assert annotations."kubernetes.io/ingress-bandwidth" == "1000";
+    assert annotations."kubernetes.io/egress-bandwidth" == "1000000000000000";
+    assert jobAnnotations."kubernetes.io/egress-bandwidth" == "120000000";
+    assert has "Service" (lib.catAttrs "kind" renderedItems) && has "NetworkPolicy" (lib.catAttrs "kind" renderedItems);
+    assert podOnly "kubernetes.io/ingress-bandwidth" && podOnly "kubernetes.io/egress-bandwidth";
+    assert !(workloadJob.metadata.annotations ? "kubernetes.io/egress-bandwidth");
+    assert diagnostic report "warning" "KubernetesBandwidthCNI" cap "kubernetes.bandwidthProfile" "requires a cluster networking plugin configured for Pod bandwidth annotations";
+    assert report.canRender && has cap report.requiredCapabilities && has cap report.supportedCapabilities;
+    assert !(jobAnnotations ? "kubernetes.io/ingress-bandwidth");
+    assert !((workload "Deployment" ingressOnly).spec.template.metadata.annotations ? "kubernetes.io/egress-bandwidth");
+    assert !rejectBundle.canRender && !(builtins.tryEval reservedBundle.configuration).success;
+    assert rejectsReservation rejectBundle "services.hello.";
+      pkgs.runCommand "billet-bandwidth-kubernetes" {
+        passthru.bloomery = [
+          "BILLET-IR-BANDWIDTH-010"
+          "BILLET-IR-BANDWIDTH-011"
+          "BILLET-IR-BANDWIDTH-012"
+          "BILLET-IR-BANDWIDTH-013"
+          "BILLET-IR-BANDWIDTH-014"
+          "BILLET-IR-BANDWIDTH-015"
+          "BILLET-IR-BANDWIDTH-016"
+          "BILLET-IR-BANDWIDTH-017"
+          "BILLET-IR-BANDWIDTH-018"
+          "BILLET-IR-BANDWIDTH-035"
+          "BILLET-IR-BANDWIDTH-038"
+        ];
+      } ''touch "$out"'';
 
-  "billet:bandwidth-consumer-reports" = assert consumerDiagnostics "ComposeBandwidth" "" compose;
-  assert consumerDiagnostics "ComposeBandwidth" "services.hello." composeBundle;
-  assert consumerDiagnostics "MicrovmBandwidth" "" microvm;
-  assert consumerDiagnostics "MicrovmBandwidth" "services.hello." microvmBundle;
-  assert consumerCapabilities compose && consumerCapabilities composeBundle;
-  assert consumerCapabilities microvm && consumerCapabilities microvmBundle;
-  assert compose.canRender && composeBundle.canRender;
-  assert microvm.canRender && microvmBundle.canRender;
-    pkgs.runCommand "billet-bandwidth-consumer-reports" {
-      passthru.bloomery = [
-        "BILLET-IR-BANDWIDTH-019"
-        "BILLET-IR-BANDWIDTH-020"
-        "BILLET-IR-BANDWIDTH-021"
-        "BILLET-IR-BANDWIDTH-022"
-        "BILLET-IR-BANDWIDTH-040"
-        "BILLET-IR-BANDWIDTH-041"
-        "BILLET-IR-BANDWIDTH-042"
-        "BILLET-IR-BANDWIDTH-043"
-      ];
-    } ''touch "$out"'';
+  "billet:bandwidth-consumer-reports" =
+    assert consumerDiagnostics "ComposeBandwidth" "" compose;
+    assert consumerDiagnostics "ComposeBandwidth" "services.hello." composeBundle;
+    assert consumerDiagnostics "MicrovmBandwidth" "" microvm;
+    assert consumerDiagnostics "MicrovmBandwidth" "services.hello." microvmBundle;
+    assert consumerCapabilities compose && consumerCapabilities composeBundle;
+    assert consumerCapabilities microvm && consumerCapabilities microvmBundle;
+    assert compose.canRender && composeBundle.canRender;
+    assert microvm.canRender && microvmBundle.canRender;
+      pkgs.runCommand "billet-bandwidth-consumer-reports" {
+        passthru.bloomery = [
+          "BILLET-IR-BANDWIDTH-019"
+          "BILLET-IR-BANDWIDTH-020"
+          "BILLET-IR-BANDWIDTH-021"
+          "BILLET-IR-BANDWIDTH-022"
+          "BILLET-IR-BANDWIDTH-040"
+          "BILLET-IR-BANDWIDTH-041"
+          "BILLET-IR-BANDWIDTH-042"
+          "BILLET-IR-BANDWIDTH-043"
+        ];
+      } ''touch "$out"'';
 
   "billet:bandwidth-manifests" =
     pkgs.runCommand "billet-bandwidth-manifests" {

@@ -51,9 +51,10 @@
     lib.filterAttrs (_: rates: rates ? maxBitsPerSecond) bandwidth
   );
   useBandwidthAnnotations = settings.bandwidthProfile == "pod-annotations";
-  bandwidthAnnotations = lib.mapAttrs' (direction: rate:
-    lib.nameValuePair "kubernetes.io/${direction}-bandwidth" (toString rate))
-  bandwidthMaxima;
+  bandwidthAnnotations =
+    lib.mapAttrs' (direction: rate:
+      lib.nameValuePair "kubernetes.io/${direction}-bandwidth" (toString rate))
+    bandwidthMaxima;
 
   network = import ./kubernetes-network.nix {inherit lib ir name labels labelsFor hash warning;};
   # Kubelet projects variables from default/kubernetes even with service
@@ -68,12 +69,13 @@
       <= 63
       && builtins.match "[a-z0-9]([-a-z0-9]*[a-z0-9])?" namespace != null);
   serviceAccountMount = "/var/run/secrets/kubernetes.io/serviceaccount";
-  overlapsServiceAccountMount = builtins.any (mount:
-    mount.mountPath
-    == serviceAccountMount
-    || lib.hasPrefix "${serviceAccountMount}/" mount.mountPath
-    || lib.hasPrefix "${mount.mountPath}/" serviceAccountMount)
-  mounts.volumeMounts;
+  overlapsServiceAccountMount =
+    builtins.any (mount:
+      mount.mountPath
+      == serviceAccountMount
+      || lib.hasPrefix "${serviceAccountMount}/" mount.mountPath
+      || lib.hasPrefix "${mount.mountPath}/" serviceAccountMount)
+    mounts.volumeMounts;
 
   int32Max = 2147483647;
   userParts = map builtins.fromJSON (lib.splitString ":" ir.process.user);
@@ -94,12 +96,12 @@
       "rollout.maxUnavailable" = rollout.maxUnavailable;
     }
     // lib.mergeAttrsList (lib.mapAttrsToList (phase: p:
-      lib.optionalAttrs (p != null) {
-        "probes.${phase}.intervalSeconds" = p.intervalSeconds;
-        "probes.${phase}.timeoutSeconds" = p.timeoutSeconds;
-        "probes.${phase}.failureThreshold" = p.failureThreshold;
-      })
-    ir.probes);
+        lib.optionalAttrs (p != null) {
+          "probes.${phase}.intervalSeconds" = p.intervalSeconds;
+          "probes.${phase}.timeoutSeconds" = p.timeoutSeconds;
+          "probes.${phase}.failureThreshold" = p.failureThreshold;
+        })
+      ir.probes);
   diagnostics =
     imageEligibility.diagnostics
     ++ lib.optional (imageEligibility.supported && builtins.any (id: id > int32Max) userParts)
@@ -115,9 +117,9 @@
     ++ lib.optional (createNamespace && namespace != null && (namespace == "default" || lib.hasPrefix "kube-" namespace))
     (error "KubernetesReservedNamespace" "kubernetes-packaging" "kubernetes.namespace" "namespace creation requires a name outside the built-in namespace family")
     ++ lib.concatLists (lib.mapAttrsToList (field: value:
-      lib.optional (value > int32Max)
-      (error "KubernetesIntegerOverflow" "kubernetes-packaging" field "must fit a signed Kubernetes 32-bit field"))
-    int32Fields)
+        lib.optional (value > int32Max)
+        (error "KubernetesIntegerOverflow" "kubernetes-packaging" field "must fit a signed Kubernetes 32-bit field"))
+      int32Fields)
     ++ lib.optional (isJob && (resources.replicas.min != 1 || resources.replicas.max != 1))
     (error "KubernetesJobReplicaCount" "job-completion" "resources.replicas" "a Job requires a fixed replica count of one")
     ++ lib.optional (!isJob && !resources.strictSingleton && resources.replicas.min <= int32Max && rollout.maxSurge > int32Max - resources.replicas.min)
@@ -161,9 +163,9 @@
     ++ lib.mapAttrsToList (direction: _: error "KubernetesBandwidthReservation" "network-bandwidth-reservations" "network.bandwidth.${direction}.minBitsPerSecond" "the Kubernetes workload profile cannot reserve network bandwidth")
     (lib.filterAttrs (_: rates: rates ? minBitsPerSecond) bandwidth)
     ++ lib.concatLists (lib.mapAttrsToList (direction: rate:
-      lib.optional (rate < 1000 || rate > 1000000000000000)
-      (error "KubernetesBandwidthRange" "network-bandwidth-limits" "network.bandwidth.${direction}.maxBitsPerSecond" "must be in 1000..1000000000000000 bits per second for Kubernetes bandwidth annotations"))
-    bandwidthMaxima)
+        lib.optional (rate < 1000 || rate > 1000000000000000)
+        (error "KubernetesBandwidthRange" "network-bandwidth-limits" "network.bandwidth.${direction}.maxBitsPerSecond" "must be in 1000..1000000000000000 bits per second for Kubernetes bandwidth annotations"))
+      bandwidthMaxima)
     ++ lib.optional (bandwidthMaxima != {} && !useBandwidthAnnotations)
     (error "KubernetesBandwidthProfile" "network-bandwidth-limits" "kubernetes.bandwidthProfile" "set to pod-annotations to render network bandwidth limits")
     ++ lib.optional (bandwidthMaxima != {} && useBandwidthAnnotations)
@@ -223,8 +225,8 @@
         p.type
       });
   probeFields = lib.mergeAttrsList (lib.mapAttrsToList (phase: p:
-    lib.optionalAttrs (p != null) {"${phase}Probe" = probe p;})
-  ir.probes);
+      lib.optionalAttrs (p != null) {"${phase}Probe" = probe p;})
+    ir.probes);
   container =
     {
       image = oci.reference;
@@ -293,14 +295,15 @@
           }
           // lib.optionalAttrs overlapsServiceAccountMount {automountServiceAccountToken = false;}
           // lib.optionalAttrs (ir.initialization.steps != []) {
-            initContainers = lib.imap0 (index: step:
-              container
-              // {
-                name = "init-${toString index}";
-                command = literal [step.executable];
-                args = literal step.argv;
-              })
-            ir.initialization.steps;
+            initContainers =
+              lib.imap0 (index: step:
+                container
+                // {
+                  name = "init-${toString index}";
+                  command = literal [step.executable];
+                  args = literal step.argv;
+                })
+              ir.initialization.steps;
           }
           // lib.optionalAttrs (mounts.volumes != []) {inherit (mounts) volumes;};
       };

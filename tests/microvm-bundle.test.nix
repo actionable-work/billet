@@ -51,60 +51,61 @@
     ];
   };
 in {
-  "billet:microvm-bundle-file" = assert rendered.capabilityReport.profile == "microvm-artifact-bundle-v1" && rendered.capabilityReport.canRender;
-  assert rendered.capabilityReport.services.catalog == catalog.microvm.capabilityReport;
-  assert builtins.elem "loopback-private-links" rendered.capabilityReport.supportedCapabilities;
-  assert rejects "MicrovmBundleLink" "services.report.network.privateConnections" (target {} {
-    inherit catalog;
-    report = conflictingLink;
-  });
-  assert rejects "MicrovmBundleHostPorts" "microvm.hostPortBase" (target {hostPortBase = 65536;} {inherit catalog report;});
-  assert rejects "MicrovmBundleEgress" "services.report.network.publicEgress" (target {} {
-    inherit catalog;
-    report = restrictive;
-  });
-  assert rejects "MicrovmBundleMemberName" "services.UPPER.identity.name" (target {} {UPPER = make "UPPER" {};});
-  assert refersTo "MicrovmBundleExternalLink" "services.catalog.network.privateConnections" single && single.capabilityReport.canRender;
-  assert single.configuration.services.catalog.guest.microvm.interfaces == [];
-  assert catalogVm.networking.hostName == "catalog" && reportVm.networking.hostName == "report";
-  assert catalogVm.microvm.forwardPorts
-  == [
-    {
-      from = "host";
-      host = {
-        address = "127.0.0.1";
-        port = 19000;
-      };
-      guest.port = 8080;
-    }
-  ];
-  assert reportVm.networking.hosts."10.0.2.100" == ["catalog"];
-  assert reportVm.systemd.services.billet.after == ["network-online.target"];
-  assert inheritedHost.config.systemd.targets.microvms.wants == ["microvm@catalog.service" "microvm@report.service"];
-    pkgs.runCommand "billet-microvm-bundle-file" {
-      nativeBuildInputs = [pkgs.jq];
-      passthru.bloomery = [
-        "BILLET-IR-MICROVM-059"
-        "BILLET-IR-MICROVM-060"
-        "BILLET-IR-MICROVM-061"
-        "BILLET-IR-MICROVM-062"
-        "BILLET-IR-MICROVM-063"
-        "BILLET-IR-MICROVM-064"
-        "BILLET-IR-MICROVM-065"
-        "BILLET-IR-MICROVM-066"
-        "BILLET-IR-MICROVM-067"
-        "BILLET-IR-MICROVM-068"
-        "BILLET-IR-MICROVM-069"
-        "BILLET-IR-MICROVM-070"
-        "BILLET-IR-MICROVM-071"
-        "BILLET-IR-MICROVM-072"
-        "BILLET-IR-MICROVM-073"
-      ];
-    } ''
-      jq -e --argjson expected ${lib.escapeShellArg (builtins.unsafeDiscardStringContext (builtins.toJSON rendered.configuration))} \
-        '. == $expected and .services.catalog.runner == "guests/catalog/runner"' ${rendered.file}
-      touch "$out"
-    '';
+  "billet:microvm-bundle-file" =
+    assert rendered.capabilityReport.profile == "microvm-artifact-bundle-v1" && rendered.capabilityReport.canRender;
+    assert rendered.capabilityReport.services.catalog == catalog.microvm.capabilityReport;
+    assert builtins.elem "loopback-private-links" rendered.capabilityReport.supportedCapabilities;
+    assert rejects "MicrovmBundleLink" "services.report.network.privateConnections" (target {} {
+      inherit catalog;
+      report = conflictingLink;
+    });
+    assert rejects "MicrovmBundleHostPorts" "microvm.hostPortBase" (target {hostPortBase = 65536;} {inherit catalog report;});
+    assert rejects "MicrovmBundleEgress" "services.report.network.publicEgress" (target {} {
+      inherit catalog;
+      report = restrictive;
+    });
+    assert rejects "MicrovmBundleMemberName" "services.UPPER.identity.name" (target {} {UPPER = make "UPPER" {};});
+    assert refersTo "MicrovmBundleExternalLink" "services.catalog.network.privateConnections" single && single.capabilityReport.canRender;
+    assert single.configuration.services.catalog.guest.microvm.interfaces == [];
+    assert catalogVm.networking.hostName == "catalog" && reportVm.networking.hostName == "report";
+    assert catalogVm.microvm.forwardPorts
+    == [
+      {
+        from = "host";
+        host = {
+          address = "127.0.0.1";
+          port = 19000;
+        };
+        guest.port = 8080;
+      }
+    ];
+    assert reportVm.networking.hosts."10.0.2.100" == ["catalog"];
+    assert reportVm.systemd.services.billet.after == ["network-online.target"];
+    assert inheritedHost.config.systemd.targets.microvms.wants == ["microvm@catalog.service" "microvm@report.service"];
+      pkgs.runCommand "billet-microvm-bundle-file" {
+        nativeBuildInputs = [pkgs.jq];
+        passthru.bloomery = [
+          "BILLET-IR-MICROVM-059"
+          "BILLET-IR-MICROVM-060"
+          "BILLET-IR-MICROVM-061"
+          "BILLET-IR-MICROVM-062"
+          "BILLET-IR-MICROVM-063"
+          "BILLET-IR-MICROVM-064"
+          "BILLET-IR-MICROVM-065"
+          "BILLET-IR-MICROVM-066"
+          "BILLET-IR-MICROVM-067"
+          "BILLET-IR-MICROVM-068"
+          "BILLET-IR-MICROVM-069"
+          "BILLET-IR-MICROVM-070"
+          "BILLET-IR-MICROVM-071"
+          "BILLET-IR-MICROVM-072"
+          "BILLET-IR-MICROVM-073"
+        ];
+      } ''
+        jq -e --argjson expected ${lib.escapeShellArg (builtins.unsafeDiscardStringContext (builtins.toJSON rendered.configuration))} \
+          '. == $expected and .services.catalog.runner == "guests/catalog/runner"' ${rendered.file}
+        touch "$out"
+      '';
 
   "billet:microvm-catalog-bundle" =
     pkgs.runCommand "billet-microvm-catalog-bundle" {

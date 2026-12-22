@@ -54,8 +54,8 @@
     ++ lib.optional (ir.initialization.steps != [])
     (warning "MicrovmInitialization" "initialization-every-start" "initialization.steps" "initialization steps require a consumer mapping")
     ++ lib.concatLists (lib.mapAttrsToList (phase: probe:
-      lib.optional (probe != null) (warning "MicrovmProbe" "probes" "probes.${phase}" "probe scheduling requires a consumer mapping"))
-    ir.probes)
+        lib.optional (probe != null) (warning "MicrovmProbe" "probes" "probes.${phase}" "probe scheduling requires a consumer mapping"))
+      ir.probes)
     ++ lib.optional ir.restart.enabled
     (warning "MicrovmRestart" "bounded-durable-restart" "restart" "bounded durable restart is consumer policy")
     ++ lib.optional (resources.replicas.min != 1 || resources.replicas.max != 1)
