@@ -121,88 +121,89 @@
     };
   };
 in {
-  "billet:nixos" = assert (bundle.nixos opts).module.systemd.services ? example-host;
-  assert refused (bundle.nixos (lib.recursiveUpdate opts {unitNames.peer = "example-host";}));
-  assert refused ((make {process.user = "invalid";}).nixos {});
-  assert host.module.users.users.worker-user.uid == 42001 && cfg.User == "worker-user";
-  assert host.module.users.users.worker-user.group == "worker-group";
-  assert host.module.users.groups.worker-group.gid == 42002 && cfg.Group == "worker-group";
-  assert refused (shared "65534:65534" {});
-  assert (shared "65534:65534" {allowSharedUsers = true;}).capabilityReport.canRender;
-  assert refused (shared "42001:42002" {
-    userNames = same;
-    groupNames = same;
-  });
-  assert (shared "42001:42002" {
-    userNames = same;
-    groupNames = same;
-    allowSharedUsers = true;
-  }).capabilityReport.canRender;
-  assert refused (hello.nixos (opts // {userNames.hello = "root";}));
-  assert refused ((billetLib.mkBilletBundle {
-    inherit pkgs;
-    billets = {
-      inherit hello;
-      peer = make {
-        identity.name = "peer";
-        process.user = "42005:42006";
+  "billet:nixos" =
+    assert (bundle.nixos opts).module.systemd.services ? example-host;
+    assert refused (bundle.nixos (lib.recursiveUpdate opts {unitNames.peer = "example-host";}));
+    assert refused ((make {process.user = "invalid";}).nixos {});
+    assert host.module.users.users.worker-user.uid == 42001 && cfg.User == "worker-user";
+    assert host.module.users.users.worker-user.group == "worker-group";
+    assert host.module.users.groups.worker-group.gid == 42002 && cfg.Group == "worker-group";
+    assert refused (shared "65534:65534" {});
+    assert (shared "65534:65534" {allowSharedUsers = true;}).capabilityReport.canRender;
+    assert refused (shared "42001:42002" {
+      userNames = same;
+      groupNames = same;
+    });
+    assert (shared "42001:42002" {
+      userNames = same;
+      groupNames = same;
+      allowSharedUsers = true;
+    }).capabilityReport.canRender;
+    assert refused (hello.nixos (opts // {userNames.hello = "root";}));
+    assert refused ((billetLib.mkBilletBundle {
+      inherit pkgs;
+      billets = {
+        inherit hello;
+        peer = make {
+          identity.name = "peer";
+          process.user = "42005:42006";
+        };
       };
-    };
-  }).nixos (lib.recursiveUpdate opts {userNames.peer = "worker-user";}));
-  assert lib.any (d: d.severity == "warning" && d.field == "services.hello.process.user") ((make {}).nixos {}).capabilityReport.diagnostics;
-  assert lib.any (d: d.severity == "warning" && lib.hasInfix "StartLimitBurst" d.reason && lib.hasInfix "StartLimitIntervalSec" d.reason) host.capabilityReport.diagnostics;
-  assert cfg.CPUQuota == "25.5%" && cfg.MemoryMax == "67108864";
-  assert cfg.TimeoutStopSec == "8s" && cfg.KillSignal == "SIGINT";
-  assert cfg.Restart == "on-failure" && cfg.RestartSec == "3s" && cfg.RestartPreventExitStatus == "2";
-  assert ((make {restart.enabled = false;}).nixos {}).module.systemd.services.hello.serviceConfig.Restart == "no";
-  assert builtins.length cfg.ExecStartPre == 2 && lib.all (s: lib.hasInfix ''/bin/timeout" "--signal=KILL" "3s"'' s) cfg.ExecStartPre;
-  assert cfg.TimeoutStartSec == "30s" && cfg.PrivateNetwork && cfg.RestrictAddressFamilies == "AF_UNIX";
-  assert refused (hello.nixos {});
-  assert refused (hello.nixos (opts // {secretSources."agenix:key" = "relative";}));
-  assert refused ((make {
-      secrets.key = {
-        mode = "environment";
-        target = "KEY";
-        external = "agenix:key";
-      };
-    }).nixos
-    opts);
-  assert lib.all (field: builtins.elem "services.hello.${field}" fields) ["probes.readiness" "resources.cpuRequest" "resources.memoryRequest" "storage.state.sizeBytes" "restart"];
-    pkgs.runCommand "billet-nixos" {
-      passthru.bloomery = [
-        "BILLET-IR-NIXOS-001"
-        "BILLET-IR-NIXOS-002"
-        "BILLET-IR-NIXOS-003"
-        "BILLET-IR-NIXOS-004"
-        "BILLET-IR-NIXOS-005"
-        "BILLET-IR-NIXOS-006"
-        "BILLET-IR-NIXOS-007"
-        "BILLET-IR-NIXOS-008"
-        "BILLET-IR-NIXOS-009"
-        "BILLET-IR-NIXOS-010"
-        "BILLET-IR-NIXOS-011"
-        "BILLET-IR-NIXOS-012"
-        "BILLET-IR-NIXOS-013"
-        "BILLET-IR-NIXOS-014"
-        "BILLET-IR-NIXOS-015"
-        "BILLET-IR-NIXOS-016"
-        "BILLET-IR-NIXOS-017"
-        "BILLET-IR-NIXOS-018"
-        "BILLET-IR-NIXOS-019"
-        "BILLET-IR-NIXOS-020"
-        "BILLET-IR-NIXOS-021"
-        "BILLET-IR-NIXOS-033"
-        "BILLET-IR-NIXOS-034"
-        "BILLET-IR-NIXOS-035"
-        "BILLET-IR-NIXOS-036"
-        "BILLET-IR-NIXOS-037"
-        "BILLET-IR-NIXOS-038"
-        "BILLET-IR-NIXOS-039"
-        "BILLET-IR-NIXOS-040"
-        "BILLET-IR-NIXOS-041"
-        "BILLET-IR-NIXOS-042"
-      ];
-    } ''touch "$out"'';
+    }).nixos (lib.recursiveUpdate opts {userNames.peer = "worker-user";}));
+    assert lib.any (d: d.severity == "warning" && d.field == "services.hello.process.user") ((make {}).nixos {}).capabilityReport.diagnostics;
+    assert lib.any (d: d.severity == "warning" && lib.hasInfix "StartLimitBurst" d.reason && lib.hasInfix "StartLimitIntervalSec" d.reason) host.capabilityReport.diagnostics;
+    assert cfg.CPUQuota == "25.5%" && cfg.MemoryMax == "67108864";
+    assert cfg.TimeoutStopSec == "8s" && cfg.KillSignal == "SIGINT";
+    assert cfg.Restart == "on-failure" && cfg.RestartSec == "3s" && cfg.RestartPreventExitStatus == "2";
+    assert ((make {restart.enabled = false;}).nixos {}).module.systemd.services.hello.serviceConfig.Restart == "no";
+    assert builtins.length cfg.ExecStartPre == 2 && lib.all (s: lib.hasInfix ''/bin/timeout" "--signal=KILL" "3s"'' s) cfg.ExecStartPre;
+    assert cfg.TimeoutStartSec == "30s" && cfg.PrivateNetwork && cfg.RestrictAddressFamilies == "AF_UNIX";
+    assert refused (hello.nixos {});
+    assert refused (hello.nixos (opts // {secretSources."agenix:key" = "relative";}));
+    assert refused ((make {
+        secrets.key = {
+          mode = "environment";
+          target = "KEY";
+          external = "agenix:key";
+        };
+      }).nixos
+      opts);
+    assert lib.all (field: builtins.elem "services.hello.${field}" fields) ["probes.readiness" "resources.cpuRequest" "resources.memoryRequest" "storage.state.sizeBytes" "restart"];
+      pkgs.runCommand "billet-nixos" {
+        passthru.bloomery = [
+          "BILLET-IR-NIXOS-001"
+          "BILLET-IR-NIXOS-002"
+          "BILLET-IR-NIXOS-003"
+          "BILLET-IR-NIXOS-004"
+          "BILLET-IR-NIXOS-005"
+          "BILLET-IR-NIXOS-006"
+          "BILLET-IR-NIXOS-007"
+          "BILLET-IR-NIXOS-008"
+          "BILLET-IR-NIXOS-009"
+          "BILLET-IR-NIXOS-010"
+          "BILLET-IR-NIXOS-011"
+          "BILLET-IR-NIXOS-012"
+          "BILLET-IR-NIXOS-013"
+          "BILLET-IR-NIXOS-014"
+          "BILLET-IR-NIXOS-015"
+          "BILLET-IR-NIXOS-016"
+          "BILLET-IR-NIXOS-017"
+          "BILLET-IR-NIXOS-018"
+          "BILLET-IR-NIXOS-019"
+          "BILLET-IR-NIXOS-020"
+          "BILLET-IR-NIXOS-021"
+          "BILLET-IR-NIXOS-033"
+          "BILLET-IR-NIXOS-034"
+          "BILLET-IR-NIXOS-035"
+          "BILLET-IR-NIXOS-036"
+          "BILLET-IR-NIXOS-037"
+          "BILLET-IR-NIXOS-038"
+          "BILLET-IR-NIXOS-039"
+          "BILLET-IR-NIXOS-040"
+          "BILLET-IR-NIXOS-041"
+          "BILLET-IR-NIXOS-042"
+        ];
+      } ''touch "$out"'';
   "billet:nixos-boot" = pkgs.testers.runNixOSTest {
     name = "billet-nixos";
     passthru.bloomery = [

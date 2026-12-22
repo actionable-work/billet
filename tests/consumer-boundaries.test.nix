@@ -101,20 +101,21 @@
   cpuMaximum = cpu maximumCpu;
   cpuField = "resources.cpuLimit";
 in {
-  "billet:protected-container-mounts" = assert protectedMounts "dockerCompose" storage "storage.scratch.mountPoint";
-  assert protectedMounts "dockerCompose" secret "secrets.token.target";
-  assert protectedMounts "kubernetes" storage "storage.scratch.mountPoint";
-  assert protectedMounts "kubernetes" secret "secrets.token.target";
-  assert builtins.all (target: renders unrelated.${target} && renders (bundleFor unrelated).${target}) targets;
-    pkgs.runCommand "billet-protected-container-mounts" {
-      passthru.bloomery = [
-        "BILLET-IR-CONSUMER-001"
-        "BILLET-IR-CONSUMER-002"
-        "BILLET-IR-CONSUMER-003"
-        "BILLET-IR-CONSUMER-004"
-        "BILLET-IR-CONSUMER-005"
-      ];
-    } ''touch "$out"'';
+  "billet:protected-container-mounts" =
+    assert protectedMounts "dockerCompose" storage "storage.scratch.mountPoint";
+    assert protectedMounts "dockerCompose" secret "secrets.token.target";
+    assert protectedMounts "kubernetes" storage "storage.scratch.mountPoint";
+    assert protectedMounts "kubernetes" secret "secrets.token.target";
+    assert builtins.all (target: renders unrelated.${target} && renders (bundleFor unrelated).${target}) targets;
+      pkgs.runCommand "billet-protected-container-mounts" {
+        passthru.bloomery = [
+          "BILLET-IR-CONSUMER-001"
+          "BILLET-IR-CONSUMER-002"
+          "BILLET-IR-CONSUMER-003"
+          "BILLET-IR-CONSUMER-004"
+          "BILLET-IR-CONSUMER-005"
+        ];
+      } ''touch "$out"'';
 
   "billet:bundle-destination-ports" = assert builtins.all (target:
     refuses "BundlePrivateConnectionPort" (connectionField 0 "destinationPort") invalidLinks.${target}
@@ -146,19 +147,20 @@ in {
       ];
     } ''touch "$out"'';
 
-  "billet:compose-cpu-engine-request" = assert refuses "UnsupportedComposeCpuLimit" cpuField overflowCpu.dockerCompose;
-  assert refuses "UnsupportedComposeCpuLimit" "services.client.${cpuField}" (bundleFor overflowCpu).dockerCompose;
-  assert overflowCpu.ir.resources.cpuLimit == maximumCpu + 1;
-  assert renders (bundleFor cpuMaximum).dockerCompose;
-    pkgs.runCommand "billet-compose-cpu-engine-request" {
-      passthru.bloomery = ["BILLET-IR-CONSUMER-014" "BILLET-IR-CONSUMER-015"];
-    } ''
-      ${harness}/bin/billet-acceptance compose-engine-request \
-        ${pkgs.docker-compose}/bin/docker-compose ${cpuMaximum.dockerCompose.file} ${
-        if pkgs.stdenv.hostPlatform.isAarch64
-        then "arm64"
-        else "amd64"
-      }
-      touch "$out"
-    '';
+  "billet:compose-cpu-engine-request" =
+    assert refuses "UnsupportedComposeCpuLimit" cpuField overflowCpu.dockerCompose;
+    assert refuses "UnsupportedComposeCpuLimit" "services.client.${cpuField}" (bundleFor overflowCpu).dockerCompose;
+    assert overflowCpu.ir.resources.cpuLimit == maximumCpu + 1;
+    assert renders (bundleFor cpuMaximum).dockerCompose;
+      pkgs.runCommand "billet-compose-cpu-engine-request" {
+        passthru.bloomery = ["BILLET-IR-CONSUMER-014" "BILLET-IR-CONSUMER-015"];
+      } ''
+        ${harness}/bin/billet-acceptance compose-engine-request \
+          ${pkgs.docker-compose}/bin/docker-compose ${cpuMaximum.dockerCompose.file} ${
+          if pkgs.stdenv.hostPlatform.isAarch64
+          then "arm64"
+          else "amd64"
+        }
+        touch "$out"
+      '';
 }

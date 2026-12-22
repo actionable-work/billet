@@ -168,93 +168,96 @@ in {
 
     # 094: zero and inclusive grace maximum survive the real consumer; max+1
     # remains valid IR but refuses all single/member-bundle artifact selectors.
-    "billet:compose-duration-grace" = assert accepts graceMaximum && accepts graceZero;
-    assert (service graceMaximum).stop_grace_period == maximum;
-    assert (service graceZero).stop_grace_period == "0s";
-    assert graceOverflow.ir.shutdown.stopGracePeriodSeconds == overflowSeconds;
-    assert refusesSingleAndBundle graceOverflow ["shutdown.stopGracePeriodSeconds"];
-      pkgs.runCommand "billet-compose-duration-grace" {
-        passthru.bloomery = ["BILLET-IR-TARGETS-094" "BILLET-IR-TARGETS-097"];
-        nativeBuildInputs = consumerInputs;
-      } ''
-          ${parse graceMaximum.dockerCompose.file "maximum.json"}
-        jq -e '.services.hello.stop_grace_period == "${nativeMaximum}"' maximum.json
-          ${parse graceZero.dockerCompose.file "zero.json"}
-        jq -e '.services.hello.stop_grace_period == "0s"' zero.json
-          ${parse (bundleFor graceMaximum).file "bundle.json"}
-        jq -e '.services.hello.stop_grace_period == "${nativeMaximum}"' bundle.json
-        touch "$out"
-      '';
+    "billet:compose-duration-grace" =
+      assert accepts graceMaximum && accepts graceZero;
+      assert (service graceMaximum).stop_grace_period == maximum;
+      assert (service graceZero).stop_grace_period == "0s";
+      assert graceOverflow.ir.shutdown.stopGracePeriodSeconds == overflowSeconds;
+      assert refusesSingleAndBundle graceOverflow ["shutdown.stopGracePeriodSeconds"];
+        pkgs.runCommand "billet-compose-duration-grace" {
+          passthru.bloomery = ["BILLET-IR-TARGETS-094" "BILLET-IR-TARGETS-097"];
+          nativeBuildInputs = consumerInputs;
+        } ''
+            ${parse graceMaximum.dockerCompose.file "maximum.json"}
+          jq -e '.services.hello.stop_grace_period == "${nativeMaximum}"' maximum.json
+            ${parse graceZero.dockerCompose.file "zero.json"}
+          jq -e '.services.hello.stop_grace_period == "0s"' zero.json
+            ${parse (bundleFor graceMaximum).file "bundle.json"}
+          jq -e '.services.hello.stop_grace_period == "${nativeMaximum}"' bundle.json
+          touch "$out"
+        '';
 
     # 095: the selected readiness or fallback liveness interval has its own
     # boundary. Network readiness is skipped; unmapped intervals remain portable.
-    "billet:compose-duration-interval" = assert builtins.all accepts [readinessMaximum livenessMaximum skippedReadinessMaximum];
-    assert builtins.all (billet: (service billet).healthcheck.interval == maximum) [readinessMaximum livenessMaximum skippedReadinessMaximum];
-    assert builtins.all (role:
-      (intervalOverflow role).ir.probes.${role}.intervalSeconds
-      == overflowSeconds
-      && refusesSingleAndBundle (intervalOverflow role) ["probes.${role}.intervalSeconds"])
-    ["readiness" "liveness"];
-    assert refusesSingleAndBundle skippedReadinessIntervalOverflow ["probes.liveness.intervalSeconds"];
-    assert builtins.all accepts [unselectedLiveness unselectedStartup networkOnly allowanceOverflow];
-    assert unselectedLiveness.ir.probes.liveness.intervalSeconds == overflowSeconds;
-    assert (service unselectedLiveness).healthcheck.interval == "2s";
-    assert unselectedStartup.ir.probes.startup.intervalSeconds == maxInteger;
-    assert (service unselectedStartup).healthcheck.start_period == maximum;
-    assert warns unselectedStartup "ComposeStartupWindowLimited" "probes.startup";
-    assert (service allowanceOverflow).healthcheck.start_period == maximum;
-    assert warns allowanceOverflow "ComposeStartupWindowLimited" "initialization.startupAllowanceSeconds";
-    assert networkOnly.ir.probes.readiness.intervalSeconds == overflowSeconds;
-    assert !((service networkOnly) ? healthcheck);
-    assert warns skippedReadinessMaximum "UnsupportedComposeNetworkProbe" "probes.readiness.type";
-      pkgs.runCommand "billet-compose-duration-interval" {
-        passthru.bloomery = ["BILLET-IR-TARGETS-095" "BILLET-IR-TARGETS-098"];
-        nativeBuildInputs = consumerInputs;
-      } ''
-          ${parse readinessMaximum.dockerCompose.file "readiness.json"}
-          ${parse livenessMaximum.dockerCompose.file "liveness.json"}
-          ${parse skippedReadinessMaximum.dockerCompose.file "skipped-readiness.json"}
-        for configuration in readiness.json liveness.json skipped-readiness.json; do
-          jq -e '.services.hello.healthcheck.interval == "${nativeMaximum}"' "$configuration"
-        done
-          ${parse unselectedStartup.dockerCompose.file "startup.json"}
-          ${parse allowanceOverflow.dockerCompose.file "allowance.json"}
-        for configuration in startup.json allowance.json; do
-          jq -e '.services.hello.healthcheck.start_period == "${nativeMaximum}"' "$configuration"
-        done
-        touch "$out"
-      '';
+    "billet:compose-duration-interval" =
+      assert builtins.all accepts [readinessMaximum livenessMaximum skippedReadinessMaximum];
+      assert builtins.all (billet: (service billet).healthcheck.interval == maximum) [readinessMaximum livenessMaximum skippedReadinessMaximum];
+      assert builtins.all (role:
+        (intervalOverflow role).ir.probes.${role}.intervalSeconds
+        == overflowSeconds
+        && refusesSingleAndBundle (intervalOverflow role) ["probes.${role}.intervalSeconds"])
+      ["readiness" "liveness"];
+      assert refusesSingleAndBundle skippedReadinessIntervalOverflow ["probes.liveness.intervalSeconds"];
+      assert builtins.all accepts [unselectedLiveness unselectedStartup networkOnly allowanceOverflow];
+      assert unselectedLiveness.ir.probes.liveness.intervalSeconds == overflowSeconds;
+      assert (service unselectedLiveness).healthcheck.interval == "2s";
+      assert unselectedStartup.ir.probes.startup.intervalSeconds == maxInteger;
+      assert (service unselectedStartup).healthcheck.start_period == maximum;
+      assert warns unselectedStartup "ComposeStartupWindowLimited" "probes.startup";
+      assert (service allowanceOverflow).healthcheck.start_period == maximum;
+      assert warns allowanceOverflow "ComposeStartupWindowLimited" "initialization.startupAllowanceSeconds";
+      assert networkOnly.ir.probes.readiness.intervalSeconds == overflowSeconds;
+      assert !((service networkOnly) ? healthcheck);
+      assert warns skippedReadinessMaximum "UnsupportedComposeNetworkProbe" "probes.readiness.type";
+        pkgs.runCommand "billet-compose-duration-interval" {
+          passthru.bloomery = ["BILLET-IR-TARGETS-095" "BILLET-IR-TARGETS-098"];
+          nativeBuildInputs = consumerInputs;
+        } ''
+            ${parse readinessMaximum.dockerCompose.file "readiness.json"}
+            ${parse livenessMaximum.dockerCompose.file "liveness.json"}
+            ${parse skippedReadinessMaximum.dockerCompose.file "skipped-readiness.json"}
+          for configuration in readiness.json liveness.json skipped-readiness.json; do
+            jq -e '.services.hello.healthcheck.interval == "${nativeMaximum}"' "$configuration"
+          done
+            ${parse unselectedStartup.dockerCompose.file "startup.json"}
+            ${parse allowanceOverflow.dockerCompose.file "allowance.json"}
+          for configuration in startup.json allowance.json; do
+            jq -e '.services.hello.healthcheck.start_period == "${nativeMaximum}"' "$configuration"
+          done
+          touch "$out"
+        '';
 
     # 096: timeout's inclusive consumer boundary and exact field errors for both
     # overflow values, with no new bound on unselected or network probe timeouts.
-    "billet:compose-duration-timeout" = assert builtins.all (billet: accepts billet && (service billet).healthcheck.timeout == maximum) [readinessMaximum livenessMaximum skippedReadinessMaximum];
-    assert builtins.all (role:
-      (bothOverflow role).ir.probes.${role}.timeoutSeconds
-      == overflowSeconds
-      && refusesSingleAndBundle (bothOverflow role) (overflowFields role))
-    ["readiness" "liveness"];
-    assert refusesSingleAndBundle skippedReadinessBothOverflow (overflowFields "liveness");
-    assert builtins.all accepts [unselectedLiveness unselectedStartup networkOnly];
-    assert unselectedLiveness.ir.probes.liveness.timeoutSeconds == overflowSeconds;
-    assert unselectedStartup.ir.probes.startup.timeoutSeconds == overflowSeconds;
-    assert networkOnly.ir.probes.readiness.timeoutSeconds == overflowSeconds;
-    assert (service unselectedLiveness).healthcheck.timeout == "1s";
-    assert (service unselectedStartup).healthcheck.timeout == "1s";
-      pkgs.runCommand "billet-compose-duration-timeout" {
-        passthru.bloomery = ["BILLET-IR-TARGETS-096" "BILLET-IR-TARGETS-099"];
-        nativeBuildInputs = consumerInputs;
-      } ''
-          ${parse readinessMaximum.dockerCompose.file "readiness.json"}
-          ${parse livenessMaximum.dockerCompose.file "liveness.json"}
-          ${parse skippedReadinessMaximum.dockerCompose.file "skipped-readiness.json"}
-        for configuration in readiness.json liveness.json skipped-readiness.json; do
-          jq -e '.services.hello.healthcheck.timeout == "${nativeMaximum}"' "$configuration"
-        done
-          ${parse unselectedLiveness.dockerCompose.file "unselected.json"}
-        jq -e '.services.hello.healthcheck.timeout == "1s"' unselected.json
-          ${parse networkOnly.dockerCompose.file "network.json"}
-        jq -e '.services.hello | has("healthcheck") | not' network.json
-        touch "$out"
-      '';
+    "billet:compose-duration-timeout" =
+      assert builtins.all (billet: accepts billet && (service billet).healthcheck.timeout == maximum) [readinessMaximum livenessMaximum skippedReadinessMaximum];
+      assert builtins.all (role:
+        (bothOverflow role).ir.probes.${role}.timeoutSeconds
+        == overflowSeconds
+        && refusesSingleAndBundle (bothOverflow role) (overflowFields role))
+      ["readiness" "liveness"];
+      assert refusesSingleAndBundle skippedReadinessBothOverflow (overflowFields "liveness");
+      assert builtins.all accepts [unselectedLiveness unselectedStartup networkOnly];
+      assert unselectedLiveness.ir.probes.liveness.timeoutSeconds == overflowSeconds;
+      assert unselectedStartup.ir.probes.startup.timeoutSeconds == overflowSeconds;
+      assert networkOnly.ir.probes.readiness.timeoutSeconds == overflowSeconds;
+      assert (service unselectedLiveness).healthcheck.timeout == "1s";
+      assert (service unselectedStartup).healthcheck.timeout == "1s";
+        pkgs.runCommand "billet-compose-duration-timeout" {
+          passthru.bloomery = ["BILLET-IR-TARGETS-096" "BILLET-IR-TARGETS-099"];
+          nativeBuildInputs = consumerInputs;
+        } ''
+            ${parse readinessMaximum.dockerCompose.file "readiness.json"}
+            ${parse livenessMaximum.dockerCompose.file "liveness.json"}
+            ${parse skippedReadinessMaximum.dockerCompose.file "skipped-readiness.json"}
+          for configuration in readiness.json liveness.json skipped-readiness.json; do
+            jq -e '.services.hello.healthcheck.timeout == "${nativeMaximum}"' "$configuration"
+          done
+            ${parse unselectedLiveness.dockerCompose.file "unselected.json"}
+          jq -e '.services.hello.healthcheck.timeout == "1s"' unselected.json
+            ${parse networkOnly.dockerCompose.file "network.json"}
+          jq -e '.services.hello | has("healthcheck") | not' network.json
+          touch "$out"
+        '';
   };
 }

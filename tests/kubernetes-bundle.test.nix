@@ -70,38 +70,39 @@
     images = lib.genAttrs members (name: "${catalogBillets.${name}.dockerImage}");
   });
 in {
-  "billet:kubernetes-bundle-file" = assert target.capabilityReport.profile == "kubernetes-artifact-bundle-v1" && target.capabilityReport.canRender;
-  assert target.capabilityReport.services.report == report.kubernetes.capabilityReport;
-  assert lib.elem "job-completion" target.capabilityReport.supportedCapabilities;
-  assert rejects "KubernetesJobReplicaCount" "services.report.resources.replicas" invalidMember;
-  assert rejects "KubernetesBundleNamespaces" "services" conflictingNamespace;
-  assert rejects "KubernetesBundleResourceCollision" "services" duplicateResources;
-  assert builtins.all (item: item.kind == "Namespace" || item.metadata.namespace == "bundle") inheritedNamespace.configuration.items;
-  assert (job report).spec.template.spec.restartPolicy == "Never";
-  assert (job report).spec.backoffLimit == report.ir.restart.maxRetries;
-  assert (job disabledRestart).spec.backoffLimit == 0;
-  assert (job report).metadata.name != (job revision).metadata.name;
-    pkgs.runCommand "billet-kubernetes-bundle-file" {
-      nativeBuildInputs = [pkgs.jq];
-      passthru.bloomery = [
-        "BILLET-IR-KUBERNETES-093"
-        "BILLET-IR-KUBERNETES-094"
-        "BILLET-IR-KUBERNETES-095"
-        "BILLET-IR-KUBERNETES-096"
-        "BILLET-IR-KUBERNETES-097"
-        "BILLET-IR-KUBERNETES-098"
-        "BILLET-IR-KUBERNETES-099"
-        "BILLET-IR-KUBERNETES-100"
-        "BILLET-IR-KUBERNETES-101"
-        "BILLET-IR-KUBERNETES-102"
-        "BILLET-IR-KUBERNETES-103"
-        "BILLET-IR-KUBERNETES-104"
-        "BILLET-IR-KUBERNETES-105"
-      ];
-    } ''
-      jq -e '.kind == "List" and .apiVersion == "v1" and ([.items[].kind] == ["Namespace", "Deployment", "Job"])' ${target.file}
-      touch "$out"
-    '';
+  "billet:kubernetes-bundle-file" =
+    assert target.capabilityReport.profile == "kubernetes-artifact-bundle-v1" && target.capabilityReport.canRender;
+    assert target.capabilityReport.services.report == report.kubernetes.capabilityReport;
+    assert lib.elem "job-completion" target.capabilityReport.supportedCapabilities;
+    assert rejects "KubernetesJobReplicaCount" "services.report.resources.replicas" invalidMember;
+    assert rejects "KubernetesBundleNamespaces" "services" conflictingNamespace;
+    assert rejects "KubernetesBundleResourceCollision" "services" duplicateResources;
+    assert builtins.all (item: item.kind == "Namespace" || item.metadata.namespace == "bundle") inheritedNamespace.configuration.items;
+    assert (job report).spec.template.spec.restartPolicy == "Never";
+    assert (job report).spec.backoffLimit == report.ir.restart.maxRetries;
+    assert (job disabledRestart).spec.backoffLimit == 0;
+    assert (job report).metadata.name != (job revision).metadata.name;
+      pkgs.runCommand "billet-kubernetes-bundle-file" {
+        nativeBuildInputs = [pkgs.jq];
+        passthru.bloomery = [
+          "BILLET-IR-KUBERNETES-093"
+          "BILLET-IR-KUBERNETES-094"
+          "BILLET-IR-KUBERNETES-095"
+          "BILLET-IR-KUBERNETES-096"
+          "BILLET-IR-KUBERNETES-097"
+          "BILLET-IR-KUBERNETES-098"
+          "BILLET-IR-KUBERNETES-099"
+          "BILLET-IR-KUBERNETES-100"
+          "BILLET-IR-KUBERNETES-101"
+          "BILLET-IR-KUBERNETES-102"
+          "BILLET-IR-KUBERNETES-103"
+          "BILLET-IR-KUBERNETES-104"
+          "BILLET-IR-KUBERNETES-105"
+        ];
+      } ''
+        jq -e '.kind == "List" and .apiVersion == "v1" and ([.items[].kind] == ["Namespace", "Deployment", "Job"])' ${target.file}
+        touch "$out"
+      '';
 
   "billet:kubernetes-catalog-bundle" = pkgs.testers.runNixOSTest {
     name = "billet-kubernetes-catalog-bundle";

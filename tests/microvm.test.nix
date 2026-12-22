@@ -161,14 +161,15 @@
     "BILLET-IR-MICROVM-079"
   ];
 in {
-  "billet:microvm-configuration" = assert qualification.passthru.bloomery == map (number: "BILLET-IR-MICROVM-${number}") (builtins.attrNames assertions);
-  assert lib.foldlAttrs (ok: number: passed:
-    if passed
-    then ok
-    else throw "microVM assertion ${number} failed")
-  true
-  assertions;
-    pkgs.runCommand "billet-microvm-configuration" qualification "touch $out";
+  "billet:microvm-configuration" =
+    assert qualification.passthru.bloomery == map (number: "BILLET-IR-MICROVM-${number}") (builtins.attrNames assertions);
+    assert lib.foldlAttrs (ok: number: passed:
+      if passed
+      then ok
+      else throw "microVM assertion ${number} failed")
+    true
+    assertions;
+      pkgs.runCommand "billet-microvm-configuration" qualification "touch $out";
   "billet:microvm-file" =
     pkgs.runCommand "billet-microvm-file" {
       passthru.bloomery = ["BILLET-IR-MICROVM-040"];

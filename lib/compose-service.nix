@@ -125,20 +125,21 @@
         environmentSecrets);
     }
     // optionalAttrs (ir.storage != {}) {
-      volumes = mapAttrsToList (name: claim:
-        {
-          target = literal claim.mountPoint;
-          read_only = claim.accessMode == "readOnlyMany";
-        }
-        // (
-          if claim.medium == "memory"
-          then {
-            type = "tmpfs";
-            tmpfs.size = claim.sizeBytes;
+      volumes =
+        mapAttrsToList (name: claim:
+          {
+            target = literal claim.mountPoint;
+            read_only = claim.accessMode == "readOnlyMany";
           }
-          else {type = "volume";} // optionalAttrs (claim.lifecycle == "persistent") {source = key name;}
-        ))
-      ir.storage;
+          // (
+            if claim.medium == "memory"
+            then {
+              type = "tmpfs";
+              tmpfs.size = claim.sizeBytes;
+            }
+            else {type = "volume";} // optionalAttrs (claim.lifecycle == "persistent") {source = key name;}
+          ))
+        ir.storage;
     };
   diagnostics =
     durationErrors

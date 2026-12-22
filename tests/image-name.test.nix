@@ -24,14 +24,16 @@
       touch "$out"
     '';
 in {
-  "billet:image-name-default" = assert imageName {identity.name = "hello";} == "hello";
-  assert imageName {identity.name = "Hello_World";} == "hello_world";
-    marker "billet-image-name-default" {passthru.bloomery = ["BILLET-IR-NORMALIZATION-007"];};
+  "billet:image-name-default" =
+    assert imageName {identity.name = "hello";} == "hello";
+    assert imageName {identity.name = "Hello_World";} == "hello_world";
+      marker "billet-image-name-default" {passthru.bloomery = ["BILLET-IR-NORMALIZATION-007"];};
 
-  "billet:image-name-explicit" = assert registry.ir.oci.imageName == registryName;
-  assert imageName {oci.imageName = "localhost/hello";} == "localhost/hello";
-  assert imageName {oci.imageName = "team/my__app-1";} == "team/my__app-1";
-    marker "billet-image-name-explicit" {passthru.bloomery = ["BILLET-IR-NORMALIZATION-008"];};
+  "billet:image-name-explicit" =
+    assert registry.ir.oci.imageName == registryName;
+    assert imageName {oci.imageName = "localhost/hello";} == "localhost/hello";
+    assert imageName {oci.imageName = "team/my__app-1";} == "team/my__app-1";
+      marker "billet-image-name-explicit" {passthru.bloomery = ["BILLET-IR-NORMALIZATION-008"];};
 
   "billet:image-name-invalid" = assert lib.all rejects [
     "Hello"
@@ -49,11 +51,13 @@ in {
     diagnose "billet-image-name-default-invalid" "imageNameDefault" "oci.imageName" {passthru.bloomery = ["BILLET-IR-VALIDATION-027"];};
 
   # Image references are evaluated without building the image.
-  "billet:image-name-reference" = assert !supported || lib.hasPrefix "${registryName}:" registry.ociImage.imageRefUnsafe;
-  assert !supported || lib.hasPrefix "hello:" (configure {}).ociImage.imageRefUnsafe;
-    marker "billet-image-name-reference" {passthru.bloomery = ["BILLET-CLOSURE-OCI-014"];};
+  "billet:image-name-reference" =
+    assert !supported || lib.hasPrefix "${registryName}:" registry.ociImage.imageRefUnsafe;
+    assert !supported || lib.hasPrefix "hello:" (configure {}).ociImage.imageRefUnsafe;
+      marker "billet-image-name-reference" {passthru.bloomery = ["BILLET-CLOSURE-OCI-014"];};
 
-  "billet:image-name-compose" = assert !supported || registry.dockerCompose.configuration.services.hello.image == registry.ociImage.imageRefUnsafe;
-  assert !supported || lib.hasPrefix "${registryName}:" registry.dockerCompose.configuration.services.hello.image;
-    marker "billet-image-name-compose" {passthru.bloomery = ["BILLET-IR-TARGETS-025"];};
+  "billet:image-name-compose" =
+    assert !supported || registry.dockerCompose.configuration.services.hello.image == registry.ociImage.imageRefUnsafe;
+    assert !supported || lib.hasPrefix "${registryName}:" registry.dockerCompose.configuration.services.hello.image;
+      marker "billet-image-name-compose" {passthru.bloomery = ["BILLET-IR-TARGETS-025"];};
 }

@@ -17,11 +17,12 @@
   namespacedItems = builtins.filter (item: item.kind != "Namespace") resources;
   explicitNamespaces = lib.unique (lib.catAttrs "namespace" (map (item: item.metadata) namespacedItems));
   namespace = builtins.head (explicitNamespaces ++ [null]);
-  workloadItems = map (item:
-    if namespace == null
-    then item
-    else item // {metadata = item.metadata // {inherit namespace;};})
-  namespacedItems;
+  workloadItems =
+    map (item:
+      if namespace == null
+      then item
+      else item // {metadata = item.metadata // {inherit namespace;};})
+    namespacedItems;
   resourceKeys = map (item: [item.apiVersion item.kind item.metadata.name]) workloadItems;
   errors = map (item:
     item
@@ -39,8 +40,8 @@
     errors
     ++ linkDiagnostics
     ++ lib.concatLists (lib.mapAttrsToList (name: report:
-      map (item: item // {field = "services.${name}.${item.field}";}) report.diagnostics)
-    services);
+        map (item: item // {field = "services.${name}.${item.field}";}) report.diagnostics)
+      services);
   canRender = preflightOK && errors == [];
   capabilities = field: lib.sort builtins.lessThan (lib.unique (lib.concatMap (report: report.${field}) memberReports));
   requireRenderable = value:

@@ -236,19 +236,20 @@
   coverage = docs.coverage docs.documents (docs.used scenarios);
 in
   lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == system) {
-    "billet:doc-coverage" = assert lib.assertMsg (coverage == []) ("documentation coverage:\n" + lib.concatStringsSep "\n" coverage);
-    assert rejects "shell block has no doctest annotation" (synthetic "```sh\ntrue\n```\n");
-    assert synthetic "```text\nfree\n```\n" == [];
-    assert rejects "skip annotation has no reason" (synthetic (fenced "<!-- doctest: skip -->" "sh"));
-    assert synthetic (fenced "<!-- doctest: skip external service -->" "sh") == [];
-    assert rejects "annotation is not followed by a fence" (synthetic "<!-- doctest: stray -->\n\nprose\n");
-    assert rejects "duplicate block name" (docs.coverage [(docs.parse "test.md" (fenced "<!-- doctest: twice -->" "sh" + fenced "<!-- doctest: twice -->" "sh"))] ["twice"]);
-    assert rejects "no scenario uses" (synthetic (fenced "<!-- doctest: unused -->" "sh"));
-    assert rejects "several scenarios use" (docs.coverage [(docs.parse "test.md" (fenced "<!-- doctest: shared -->" "sh"))] ["shared" "shared"]);
-    assert rejects "missing block absent" (docs.coverage [] ["absent"]);
-      pkgs.runCommand "billet-doc-coverage" {
-        passthru.bloomery = ["BILLET-PUBLIC-DOCS-001" "BILLET-PUBLIC-DOCS-002" "BILLET-PUBLIC-DOCS-003" "BILLET-PUBLIC-DOCS-004" "BILLET-PUBLIC-DOCS-005" "BILLET-PUBLIC-DOCS-006" "BILLET-PUBLIC-DOCS-033"];
-      } ''touch "$out"'';
+    "billet:doc-coverage" =
+      assert lib.assertMsg (coverage == []) ("documentation coverage:\n" + lib.concatStringsSep "\n" coverage);
+      assert rejects "shell block has no doctest annotation" (synthetic "```sh\ntrue\n```\n");
+      assert synthetic "```text\nfree\n```\n" == [];
+      assert rejects "skip annotation has no reason" (synthetic (fenced "<!-- doctest: skip -->" "sh"));
+      assert synthetic (fenced "<!-- doctest: skip external service -->" "sh") == [];
+      assert rejects "annotation is not followed by a fence" (synthetic "<!-- doctest: stray -->\n\nprose\n");
+      assert rejects "duplicate block name" (docs.coverage [(docs.parse "test.md" (fenced "<!-- doctest: twice -->" "sh" + fenced "<!-- doctest: twice -->" "sh"))] ["twice"]);
+      assert rejects "no scenario uses" (synthetic (fenced "<!-- doctest: unused -->" "sh"));
+      assert rejects "several scenarios use" (docs.coverage [(docs.parse "test.md" (fenced "<!-- doctest: shared -->" "sh"))] ["shared" "shared"]);
+      assert rejects "missing block absent" (docs.coverage [] ["absent"]);
+        pkgs.runCommand "billet-doc-coverage" {
+          passthru.bloomery = ["BILLET-PUBLIC-DOCS-001" "BILLET-PUBLIC-DOCS-002" "BILLET-PUBLIC-DOCS-003" "BILLET-PUBLIC-DOCS-004" "BILLET-PUBLIC-DOCS-005" "BILLET-PUBLIC-DOCS-006" "BILLET-PUBLIC-DOCS-033"];
+        } ''touch "$out"'';
 
     "billet:doc-stand-in" = let
       table = pkgs.writeText "stand-in-table.json" (builtins.toJSON {
@@ -286,16 +287,16 @@ in
       '';
   }
   // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == system) (lib.mapAttrs' (name: scenario:
-    lib.nameValuePair "billet:doc-${name}" (pkgs.runCommand "billet-doc-${name}" {
-        nativeBuildInputs = [pkgs.coreutils pkgs.curl pkgs.jq];
-        inherit (traced scenario.qualification (docs.blocks scenario)) passthru;
-      } ''
-        export HOME=$PWD/home BILLET_DOCTEST_ROOT=$PWD/root
-        mkdir -p "$HOME" "$BILLET_DOCTEST_ROOT"
-        ${docs.command scenario}
-        touch "$out"
-      ''))
-  sandbox)
+      lib.nameValuePair "billet:doc-${name}" (pkgs.runCommand "billet-doc-${name}" {
+          nativeBuildInputs = [pkgs.coreutils pkgs.curl pkgs.jq];
+          inherit (traced scenario.qualification (docs.blocks scenario)) passthru;
+        } ''
+          export HOME=$PWD/home BILLET_DOCTEST_ROOT=$PWD/root
+          mkdir -p "$HOME" "$BILLET_DOCTEST_ROOT"
+          ${docs.command scenario}
+          touch "$out"
+        ''))
+    sandbox)
   // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == system) {
     "billet:doc-docker" = pkgs.testers.runNixOSTest {
       name = "billet-doc-docker";

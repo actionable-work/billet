@@ -15,11 +15,11 @@
   structureDiagnostics =
     lib.optional (billets == {}) (diagnostic "EmptyBilletBundle" "billets" "provide at least one Billet")
     ++ lib.concatLists (lib.mapAttrsToList (name: ir:
-      lib.optional (name != ir.identity.name)
-      (diagnostic "BundleMemberNameMismatch" "services.${name}.identity.name" "the member key must match the canonical identity name")
-      ++ lib.optional (ir.system != system)
-      (diagnostic "BundleMemberSystemMismatch" "services.${name}.system" "the member must match the selected package-set system"))
-    members);
+        lib.optional (name != ir.identity.name)
+        (diagnostic "BundleMemberNameMismatch" "services.${name}.identity.name" "the member key must match the canonical identity name")
+        ++ lib.optional (ir.system != system)
+        (diagnostic "BundleMemberSystemMismatch" "services.${name}.system" "the member must match the selected package-set system"))
+      members);
   unix = import ./unix.nix {inherit lib members;};
   validationErrors = structureDiagnostics ++ unix.errors;
   linkDiagnostics = import ./bundle-link-diagnostics.nix {inherit lib;} members;

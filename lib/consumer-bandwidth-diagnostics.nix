@@ -11,4 +11,4 @@ lib.concatLists (lib.mapAttrsToList (direction: rates:
       reason = "bandwidth enforcement requires consumer-managed networking";
     })
     rates)
-(network.bandwidth or {}))
+  (network.bandwidth or {}))

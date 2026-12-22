@@ -47,42 +47,45 @@
   };
 in
   {
-    "billet:guestbook-validation" = assert builtins.attrNames guestbook == ["dev" "prod"];
-    assert lib.all (environment: builtins.attrNames guestbook.${environment}.billets == members) ["dev" "prod"];
-    assert lib.sort builtins.lessThan (builtins.attrNames guestbookChecks) == lib.sort builtins.lessThan checkNames;
-    assert map (name: guestbookChecks.${name}.drvPath) checkNames == map (check: check.drvPath) expectedChecks;
-      pkgs.runCommand "billet-guestbook-validation" {
-        passthru.bloomery = ["BILLET-PUBLIC-EXAMPLES-001"];
-        checks = map (name: guestbookChecks.${name}) checkNames;
-      } ''
-        for check in $checks; do
-          test -s "$check"
-        done
-        touch "$out"
-      '';
+    "billet:guestbook-validation" =
+      assert builtins.attrNames guestbook == ["dev" "prod"];
+      assert lib.all (environment: builtins.attrNames guestbook.${environment}.billets == members) ["dev" "prod"];
+      assert lib.sort builtins.lessThan (builtins.attrNames guestbookChecks) == lib.sort builtins.lessThan checkNames;
+      assert map (name: guestbookChecks.${name}.drvPath) checkNames == map (check: check.drvPath) expectedChecks;
+        pkgs.runCommand "billet-guestbook-validation" {
+          passthru.bloomery = ["BILLET-PUBLIC-EXAMPLES-001"];
+          checks = map (name: guestbookChecks.${name}) checkNames;
+        } ''
+          for check in $checks; do
+            test -s "$check"
+          done
+          touch "$out"
+        '';
 
     # The base keeps its mkDefault values until an overlay sets them plainly.
-    "billet:guestbook-overlay-defaults" = assert base.ir.resources.cpuLimit == 500 && base.ir.process.environment.GUESTBOOK_LOG_LEVEL == "warning";
-    assert devApp.resources.cpuLimit == 250 && devApp.resources.memoryLimit == 67108864;
-    assert devApp.resources.cpuRequest == base.ir.resources.cpuRequest;
-    assert devApp.process.environment.GUESTBOOK_LOG_LEVEL == "debug" && devApp.rollout.minReadySeconds == 0;
-    assert prodApp.resources.cpuLimit
-    == 1000
-    && prodApp.resources.replicas
-    == {
-      min = 2;
-      max = 2;
-    };
-    assert prodApp.process.environment.GUESTBOOK_LOG_LEVEL == "info" && prodApp.rollout.minReadySeconds == 10;
-      marker "billet-guestbook-overlay-defaults" {passthru.bloomery = ["BILLET-PUBLIC-EXAMPLES-002"];};
+    "billet:guestbook-overlay-defaults" =
+      assert base.ir.resources.cpuLimit == 500 && base.ir.process.environment.GUESTBOOK_LOG_LEVEL == "warning";
+      assert devApp.resources.cpuLimit == 250 && devApp.resources.memoryLimit == 67108864;
+      assert devApp.resources.cpuRequest == base.ir.resources.cpuRequest;
+      assert devApp.process.environment.GUESTBOOK_LOG_LEVEL == "debug" && devApp.rollout.minReadySeconds == 0;
+      assert prodApp.resources.cpuLimit
+      == 1000
+      && prodApp.resources.replicas
+      == {
+        min = 2;
+        max = 2;
+      };
+      assert prodApp.process.environment.GUESTBOOK_LOG_LEVEL == "info" && prodApp.rollout.minReadySeconds == 10;
+        marker "billet-guestbook-overlay-defaults" {passthru.bloomery = ["BILLET-PUBLIC-EXAMPLES-002"];};
 
     # mkForce replaces a plain base value; other plain base values pass through.
-    "billet:guestbook-overlay-force" = assert base.ir.shutdown.stopGracePeriodSeconds == 15;
-    assert devApp.shutdown.stopGracePeriodSeconds == 15;
-    assert prodApp.shutdown.stopGracePeriodSeconds == 30;
-    assert devApp.network == prodApp.network && devApp.secrets == prodApp.secrets && devApp.probes == prodApp.probes;
-    assert devApp.initialization == prodApp.initialization;
-      marker "billet-guestbook-overlay-force" {passthru.bloomery = ["BILLET-PUBLIC-EXAMPLES-003"];};
+    "billet:guestbook-overlay-force" =
+      assert base.ir.shutdown.stopGracePeriodSeconds == 15;
+      assert devApp.shutdown.stopGracePeriodSeconds == 15;
+      assert prodApp.shutdown.stopGracePeriodSeconds == 30;
+      assert devApp.network == prodApp.network && devApp.secrets == prodApp.secrets && devApp.probes == prodApp.probes;
+      assert devApp.initialization == prodApp.initialization;
+        marker "billet-guestbook-overlay-force" {passthru.bloomery = ["BILLET-PUBLIC-EXAMPLES-003"];};
 
     "billet:guestbook-overlay-conflict" =
       pkgs.runCommand "billet-guestbook-overlay-conflict" {

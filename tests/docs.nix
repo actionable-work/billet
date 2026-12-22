@@ -118,10 +118,10 @@
 
   markdown = dir:
     lib.concatLists (lib.mapAttrsToList (name: type:
-      if type == "directory"
-      then markdown (dir + "/${name}")
-      else lib.optional (lib.hasSuffix ".md" name) (dir + "/${name}"))
-    (builtins.readDir dir));
+        if type == "directory"
+        then markdown (dir + "/${name}")
+        else lib.optional (lib.hasSuffix ".md" name) (dir + "/${name}"))
+      (builtins.readDir dir));
   sources = [../README.md] ++ markdown ../docs;
   relative = path: lib.removePrefix "${toString ../.}/" (toString path);
   documents = map (path: parse (relative path) (builtins.readFile path)) sources;

@@ -10,8 +10,8 @@
   reports = lib.mapAttrs (_: billet: billet.dockerCompose.capabilityReport) billets;
   project = import ./compose-project.nix {inherit lib;} members;
   memberReports = lib.concatLists (lib.mapAttrsToList (name: report:
-    map (item: item // {field = "services.${name}.${item.field}";}) report.diagnostics)
-  reports);
+      map (item: item // {field = "services.${name}.${item.field}";}) report.diagnostics)
+    reports);
   diagnostics = map (item: item // {capability = "compose-packaging";}) structureDiagnostics ++ linkDiagnostics ++ memberReports ++ project.diagnostics;
   sorted = values: lib.sort builtins.lessThan (lib.unique values);
   formatDiagnostics = lib.concatMapStringsSep "; " (item: "${item.field}: ${item.reason}");
